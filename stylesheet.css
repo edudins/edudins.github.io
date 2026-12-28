@@ -380,15 +380,10 @@ em {
     visibility: hidden;
 }
 
-/* touch screens have no keyboard to talk about: always the program's name */
+/* touch screens have no keys to list */
 @media (hover: none) {
-    .terminal__hint,
-    .terminal .terminal__idle {
+    .terminal__hint {
         display: none;
-    }
-
-    .terminal .terminal__name {
-        display: inline;
     }
 }
 
@@ -478,6 +473,12 @@ em {
 
     .terminal__body {
         padding: var(--space-s);
+    }
+
+    /* only the window buttons need room beside the title, so it fits on one line */
+    .terminal__bar {
+        padding: var(--space-xs) var(--space-2xs) var(--space-xs) 4rem;
+        font-size: 0.7rem;
     }
 }
 
