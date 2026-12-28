@@ -387,56 +387,134 @@ em {
     }
 }
 
+/* A menu bar like an old text program's: folders that drop down, and the mail program. */
 .terminal__menu {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2xs) var(--space-l);
+    gap: var(--space-2xs);
+    padding-bottom: var(--space-xs);
+    border-bottom: 3px double var(--color-line);
 }
 
-/* The commands are buttons underneath (they run something), dressed as terminal links. */
-.terminal__command {
-    padding: var(--space-2xs) 0;
+.terminal__folder {
+    position: relative;
+}
+
+/* Everything that can be picked is a button underneath. */
+.terminal__title,
+.terminal__item,
+.terminal__action {
+    padding: var(--space-2xs) var(--space-xs);
     border: 0;
     background: none;
     color: var(--color-accent);
     font: inherit;
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
     cursor: pointer;
 }
 
-.terminal__command::before {
-    content: "./" / "";
-    opacity: 0.5;
+.terminal__folder > .terminal__title::after {
+    content: " \25BE" / "";
 }
 
-/* the one on screen */
-.terminal__command[aria-pressed="true"] {
+.terminal__folder--current > .terminal__title,
+.terminal__title[aria-pressed="true"] {
     color: var(--color-white);
     font-weight: bold;
-    text-decoration: none;
 }
 
-.terminal__command[aria-pressed="true"]::before {
-    content: "> " / "";
-    color: var(--color-accent);
-    opacity: 1;
-}
-
-.terminal__command:hover,
-.terminal__command:focus-visible,
-.terminal__command[aria-pressed="true"]:hover,
-.terminal__command[aria-pressed="true"]:focus-visible {
+.terminal__title:hover,
+.terminal__title:focus-visible,
+.terminal__title[aria-expanded="true"],
+.terminal__item:hover,
+.terminal__item:focus-visible,
+.terminal__action:hover,
+.terminal__action:focus-visible {
     background-color: var(--color-accent);
     color: var(--color-background);
 }
 
-.terminal__output {
-    min-height: 11.9rem; /* room for the longest answer, so the page doesn't jump */
+/* the list of files: a double-lined box with a hard shadow */
+.terminal__dropdown {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: max-content;
+    padding: var(--space-2xs);
+    border: 3px double var(--color-accent);
+    background-color: var(--color-surface);
+    box-shadow: 0.5rem 0.5rem 0 rgb(0 0 0 / 0.6);
+}
+
+.terminal__dropdown[hidden] {
+    display: none;
+}
+
+/* on phones the menu wraps, so every list opens across the window, under the whole bar */
+@media (max-width: 600px) {
+    .terminal__folder {
+        position: static;
+    }
+
+    .terminal__dropdown {
+        right: 0;
+        min-width: 0;
+    }
+}
+
+.terminal__item {
+    text-align: left;
+}
+
+.terminal__item[aria-pressed="true"]::before {
+    content: "> " / "";
+}
+
+/* a button inside the text, such as a message in the inbox */
+.terminal__action {
+    padding: 0;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+/* A screen of fixed height, so the page doesn't jump; longer texts scroll inside it. */
+.terminal__view {
+    height: 17rem;
     margin: var(--space-m) 0 var(--space-s);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+}
+
+.terminal__output {
+    margin: 0;
     white-space: pre-wrap;
     font: inherit;
     line-height: 1.7;
+}
+
+/* what the graphs and e-mails pick out */
+.terminal__mark,
+.terminal__heading {
+    color: var(--color-white);
+    font-weight: bold;
+}
+
+.terminal__screen em {
+    font-style: italic;
+}
+
+.terminal__screen code {
+    background-color: rgb(110 231 168 / 0.15);
+    color: var(--color-accent);
+    font: inherit;
+}
+
+.terminal__screen a {
+    color: var(--color-accent);
 }
 
 /* the cursor */

@@ -3,7 +3,7 @@
 ## The project
 - Personal portfolio of Edgars Dūdiņš, agentic solutions engineer.
 - Plain HTML and CSS, plus small scripts for the snow (`snow.js`) and the hero's terminal window
-  (`terminal.js`, live Eurostat data): `index.html`, `{en,de,ru}/index.html`, `stylesheet.css`, `img/`.
+  (`terminal/`: live Eurostat data as text files, and a mail program): `index.html`, `{en,de,ru}/index.html`, `stylesheet.css`, `img/`.
 - The `index.html` pages are generated: edit `templates/` (markup) and `i18n/` (texts), run
   `python build.py`, and commit the result. Never edit the pages by hand; `python build.py --check`
   reports pages that don't match.
