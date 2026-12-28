@@ -353,6 +353,35 @@ em {
     padding: var(--space-m) var(--space-l);
 }
 
+/* In use (it has the keyboard): a green edge. Not in use: the window buttons go grey. */
+.terminal:focus-within {
+    border-color: var(--color-accent);
+    outline: none;
+}
+
+.terminal:not(:focus-within) .terminal__bar::before {
+    background-color: var(--color-line);
+    box-shadow: 1.1rem 0 var(--color-line), 2.2rem 0 var(--color-line);
+}
+
+.terminal__hint {
+    margin: var(--space-s) 0 0;
+    color: var(--color-muted);
+    opacity: 0.7;
+}
+
+.terminal:focus-within .terminal__idle,
+.terminal:not(:focus-within) .terminal__keys {
+    display: none;
+}
+
+/* touch screens have no keyboard to talk about */
+@media (hover: none) {
+    .terminal__hint {
+        display: none;
+    }
+}
+
 .terminal__menu {
     display: flex;
     flex-wrap: wrap;
@@ -390,7 +419,9 @@ em {
 }
 
 .terminal__command:hover,
-.terminal__command[aria-pressed="true"]:hover {
+.terminal__command:focus-visible,
+.terminal__command[aria-pressed="true"]:hover,
+.terminal__command[aria-pressed="true"]:focus-visible {
     background-color: var(--color-accent);
     color: var(--color-background);
 }

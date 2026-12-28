@@ -19,6 +19,8 @@
 
     const TEXT = {
         lv: {
+            idle: 'klikšķini šeit, lai lietotu tastatūru',
+            keys: '←→ izvēlēties · Enter palaist · Esc iziet',
             connecting: 'savienojas ar Eurostat',
             title: 'Latvija skaitļos',
             'it-jobs': ['IT darbavietas', 'IT speciālisti, % no visiem nodarbinātajiem'],
@@ -30,6 +32,8 @@
             rank: (place, total) => `Latvija: ${place}. vieta no ${total} ES valstīm`
         },
         en: {
+            idle: 'click here to use the keyboard',
+            keys: '←→ choose · Enter run · Esc leave',
             connecting: 'connecting to Eurostat',
             title: 'Latvia in numbers',
             'it-jobs': ['IT jobs', 'IT specialists, % of all employed people'],
@@ -41,6 +45,8 @@
             rank: (place, total) => `Latvia ranks ${place} of ${total} EU countries`
         },
         de: {
+            idle: 'hier klicken, um die Tastatur zu nutzen',
+            keys: '←→ wählen · Enter starten · Esc verlassen',
             connecting: 'Verbindung zu Eurostat',
             title: 'Lettland in Zahlen',
             'it-jobs': ['IT-Jobs', 'IT-Fachkräfte, Anteil aller Erwerbstätigen'],
@@ -52,6 +58,8 @@
             rank: (place, total) => `Lettland: Platz ${place} von ${total} EU-Ländern`
         },
         ru: {
+            idle: 'нажмите здесь, чтобы управлять с клавиатуры',
+            keys: '←→ выбор · Enter запуск · Esc выход',
             connecting: 'соединение с Eurostat',
             title: 'Латвия в цифрах',
             'it-jobs': ['работа в ИТ', 'ИТ-специалисты, доля всех занятых'],
@@ -224,8 +232,48 @@
         button.addEventListener('click', () => run(name));
         menu.append(button);
     });
-    body.append(menu, output, source, spoken);
+    // Which keys work. CSS shows the one that fits: window in use or not.
+    const hint = element('p', 'terminal__hint');
+    hint.append(element('span', 'terminal__idle', text.idle), element('span', 'terminal__keys', text.keys));
+    body.append(menu, output, source, hint, spoken);
     terminal.append(titleBar, body);
+
+    // While the window has focus (clicked or tabbed into), these keys work the program instead of
+    // scrolling the page. Clicking outside, or Esc, gives the keyboard back to the page.
+    terminal.tabIndex = 0;
+    terminal.setAttribute('role', 'group');
+    terminal.setAttribute('aria-label', `${text.title}. ${text.keys}`);
+    terminal.addEventListener('keydown', event => {
+        if (event.ctrlKey || event.altKey || event.metaKey) return; // leave browser shortcuts alone
+        const buttons = [...menu.children];
+        // where the cursor is: the focused command, otherwise the one on screen
+        let index = buttons.indexOf(document.activeElement);
+        if (index < 0) index = buttons.findIndex(button => button.value === latest);
+        index = Math.max(index, 0);
+        const moves = {
+            ArrowLeft: index - 1, ArrowUp: index - 1,
+            ArrowRight: index + 1, ArrowDown: index + 1,
+            Home: 0, End: buttons.length - 1
+        };
+        const digit = Number(event.key); // 1, 2, 3… run that command straight away
+        if (event.key in moves) {
+            buttons[(moves[event.key] + buttons.length) % buttons.length].focus();
+        } else if (digit >= 1 && digit <= buttons.length) {
+            buttons[digit - 1].focus();
+            buttons[digit - 1].click();
+        } else if (event.key === 'Escape') {
+            document.activeElement.blur();
+        } else if (event.target === terminal && (event.key === 'Enter' || event.key === ' ')) {
+            buttons[index].click();
+        } else {
+            return;
+        }
+        event.preventDefault();
+    });
+    // Some browsers don't focus a button on click, so do it for them.
+    terminal.addEventListener('click', () => {
+        if (!terminal.contains(document.activeElement)) terminal.focus({ preventScroll: true });
+    });
     document.querySelector('.hero').append(terminal);
 
     boot('it-jobs');
