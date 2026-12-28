@@ -137,10 +137,13 @@ img {
     color: #ffcb00;
     font-size: 1.8rem;
     margin: 0;
+    text-align: center;
 }
 
 #welcome-subtitle {
     margin: 0;
+    padding: 0 1rem;
+    text-align: center;
     color: white;
 }
 
