@@ -60,6 +60,16 @@ img {
     justify-content: space-around;
 }
 
+.lang-link {
+    padding: 0 0.6rem;
+    font-size: 0.85rem;
+}
+
+.lang-link[aria-current="page"] {
+    font-weight: bold;
+    text-decoration: underline !important;
+}
+
 /* ===== welcome-section ===== */
 #welcome-section {
     display: flex;
@@ -241,6 +251,14 @@ img {
 @media (max-width: 900px) {
     #welcome-title {
         font-size: 1.5rem;
+    }
+
+    .nav-link {
+        padding: 0 0.5rem;
+    }
+
+    .lang-link {
+        padding: 0 0.3rem;
     }
 
     .contact-contact {
