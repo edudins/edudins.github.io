@@ -9,12 +9,10 @@ graph LR
     P["portfolio<br/>www.dudins.lv"]
     T["talent-application<br/>/talent-application/"]
     B["bubble-fix<br/>/bubble-fix/"]
-    D["dove-city-3D<br/>/dove-city-3D/"]
     C["CodePen: PHP docs page"]
     P -- card 1 --> B
     P -- card 2 --> T
-    P -- card 3 --> D
-    P -- card 4 --> C
+    P -- card 3 --> C
     B -- back button --> P
 ```
 
@@ -23,7 +21,6 @@ graph LR
 | portfolio | this file | `.` | [edudins.github.io](https://github.com/edudins/edudins.github.io) |
 | talent-application | [MAP.md](https://github.com/edudins/talent-application/blob/master/MAP.md) | `../talent-application/MAP.md` | [talent-application](https://github.com/edudins/talent-application) |
 | bubble-fix | [MAP.md](https://github.com/edudins/bubble-fix/blob/main/MAP.md) | `../bubble-fix/MAP.md` | [bubble-fix](https://github.com/edudins/bubble-fix) |
-| dove-city-3D | [CLAUDE.md](https://github.com/edudins/dove-city-3D/blob/main/CLAUDE.md) | `../dove-city-3D/CLAUDE.md` | [dove-city-3D](https://github.com/edudins/dove-city-3D) |
 
 A change inside a subproject is made and committed in its own repo, never here.
 
@@ -67,7 +64,7 @@ After editing `templates/` or `i18n/`, run `python build.py` and commit the page
 | Home page (About) markup, JSON-LD | [templates/index.html](templates/index.html) | `<head>` |
 | Hero heading | [templates/index.html](templates/index.html) | `<!-- Hero -->` |
 | Project cards, "More" button | [templates/projects.html](templates/projects.html) | `<!-- Project tiles -->` |
-| Card pictures | `img/screen1` to `screen4` (PNG; `screen3` is JPEG), in card order | |
+| Card pictures | `img/screen1.png`, `screen2.png`, `screen4.png`, in card order | |
 | Contact links, portrait | [templates/contact.html](templates/contact.html) | `<!-- Contact links -->` |
 | Certificate cards and course names | [templates/certificates.html](templates/certificates.html); images in `img/<month>/` | `card--certificate` |
 | Loading effect of card pictures (projects, certificates) | [image-loader.js](image-loader.js), [image-loader.css](image-loader.css) | `PASSES` |
