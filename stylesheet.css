@@ -462,6 +462,7 @@ em {
 
 @media (max-width: 600px) {
     .terminal {
+        margin-top: var(--space-m); /* the hero has to fit a small phone */
         font-size: 0.75rem;
     }
 
@@ -593,8 +594,8 @@ em {
 @media (max-width: 600px) {
     .hero {
         /* Equal room above and below, so the content centres in what the navbar leaves free. */
-        padding-top: calc(var(--navbar-height) + var(--space-xl));
-        padding-bottom: var(--space-xl);
+        padding-top: calc(var(--navbar-height) + var(--space-m));
+        padding-bottom: var(--space-m);
     }
 }
 
