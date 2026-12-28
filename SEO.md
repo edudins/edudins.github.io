@@ -55,7 +55,7 @@ Match on the quoted markup, not line numbers, because the files are being edited
 
 8. **Alt text.** Replace each `alt`:
    - `screen1.png`: `alt="bubble-fix: coloured circles scattered on a pale blue canvas"`
-   - `screen2.png`: `alt="submission-form: a survey form with name, email and multiple-choice fields"`
+   - `screen2.png`: `alt="talent-application: a four-step application form for a fictional talent agency, with thorough input checks"`
    - `screen3.png`: `alt="product-landing-page: a Tesla product page with a video and three pricing cards"`
    - `screen4.png`: `alt="technical-documentation-page: PHP documentation with a sidebar menu and code examples"`
    - `profile.png`: `alt="Portrait of Edgars Dūdiņš"`
