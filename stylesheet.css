@@ -315,11 +315,42 @@ em {
     box-sizing: border-box;
     width: min(100%, 42rem);
     margin-top: var(--space-xl);
-    padding: var(--space-m) var(--space-l);
-    border: var(--border);
+    overflow: hidden;
+    border: 1px solid rgb(207 233 218 / 0.18);
     border-radius: var(--radius-m);
-    background-color: var(--color-surface);
+    /* glass: see-through, blurring what is behind, with light catching the top edge */
+    background: linear-gradient(160deg, rgb(110 231 168 / 0.09), rgb(16 22 19 / 0.55) 45%);
+    -webkit-backdrop-filter: blur(6px) saturate(1.4);
+    backdrop-filter: blur(6px) saturate(1.4);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1.5rem 3rem rgb(0 0 0 / 0.5);
     font-size: var(--font-size-small);
+}
+
+/* The window's title bar: three window buttons (only for show) and the program's name. */
+.terminal__bar {
+    position: relative;
+    padding: var(--space-xs) 4.5rem;
+    border-bottom: 1px solid rgb(207 233 218 / 0.12);
+    background-color: rgb(255 255 255 / 0.05);
+    color: var(--color-muted);
+    text-align: center;
+}
+
+.terminal__bar::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: var(--space-s);
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-top: -0.35rem;
+    border-radius: 50%;
+    background-color: #ff5f57;
+    box-shadow: 1.1rem 0 #febc2e, 2.2rem 0 #28c840;
+}
+
+.terminal__body {
+    padding: var(--space-m) var(--space-l);
 }
 
 .terminal__menu {
@@ -400,8 +431,11 @@ em {
 
 @media (max-width: 600px) {
     .terminal {
-        padding: var(--space-s);
         font-size: 0.75rem;
+    }
+
+    .terminal__body {
+        padding: var(--space-s);
     }
 }
 
@@ -487,6 +521,8 @@ em {
 .hero {
     align-items: flex-start;
     padding: 5rem var(--gutter) 3rem;
+    /* a soft glow for the terminal's glass to pick up */
+    background: radial-gradient(40rem 22rem at 30% 70%, rgb(110 231 168 / 0.14), transparent 70%);
 }
 
 .hero__title {

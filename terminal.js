@@ -19,6 +19,7 @@
 
     const TEXT = {
         lv: {
+            title: 'Latvija skaitļos',
             'it-jobs': ['IT darbavietas', 'IT speciālisti, % no visiem nodarbinātajiem'],
             'women-in-it': ['sievietes IT', 'Sievietes starp IT speciālistiem'],
             'ai-adoption': ['MI uzņēmumos', 'Uzņēmumi (10+ darbinieki), kas izmanto MI'],
@@ -28,6 +29,7 @@
             rank: (place, total) => `Latvija: ${place}. vieta no ${total} ES valstīm`
         },
         en: {
+            title: 'Latvia in numbers',
             'it-jobs': ['IT jobs', 'IT specialists, % of all employed people'],
             'women-in-it': ['women in IT', 'Women among IT specialists'],
             'ai-adoption': ['AI adoption', 'Companies (10+ staff) using AI'],
@@ -37,6 +39,7 @@
             rank: (place, total) => `Latvia ranks ${place} of ${total} EU countries`
         },
         de: {
+            title: 'Lettland in Zahlen',
             'it-jobs': ['IT-Jobs', 'IT-Fachkräfte, Anteil aller Erwerbstätigen'],
             'women-in-it': ['Frauen in der IT', 'Frauenanteil unter IT-Fachkräften'],
             'ai-adoption': ['KI-Nutzung', 'Unternehmen (ab 10 Beschäftigten), die KI nutzen'],
@@ -46,6 +49,7 @@
             rank: (place, total) => `Lettland: Platz ${place} von ${total} EU-Ländern`
         },
         ru: {
+            title: 'Латвия в цифрах',
             'it-jobs': ['работа в ИТ', 'ИТ-специалисты, доля всех занятых'],
             'women-in-it': ['женщины в ИТ', 'Женщины среди ИТ-специалистов'],
             'ai-adoption': ['ИИ в компаниях', 'Компании (от 10 сотрудников), использующие ИИ'],
@@ -124,6 +128,8 @@
     }
 
     const terminal = element('div', 'terminal');
+    const titleBar = element('div', 'terminal__bar', `eurostat: ${text.title}`);
+    const body = element('div', 'terminal__body');
     const menu = element('div', 'terminal__menu');
     const output = element('pre', 'terminal__output');
     const source = element('a', 'terminal__source');
@@ -189,7 +195,8 @@
         button.addEventListener('click', () => run(name));
         menu.append(button);
     });
-    terminal.append(menu, output, source, spoken);
+    body.append(menu, output, source, spoken);
+    terminal.append(titleBar, body);
     document.querySelector('.hero').append(terminal);
 
     run('it-jobs');
