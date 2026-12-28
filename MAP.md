@@ -89,6 +89,7 @@ Search for the comment, not a line number.
 | Navbar / language menu | `- navbar -` / `- lang-menu` |
 | Headings, `{ }` decorations | `- section-title` / `- snippet` |
 | Terminal window | `- terminal:` |
+| Glass material (terminal and cards) | `- glass:` |
 | Cards, certificate cards | `- card:`, `a certificate card` |
 | Buttons | `- button:` |
 | Hero, projects, contact | `- hero`, `- projects -`, `- contact` |
