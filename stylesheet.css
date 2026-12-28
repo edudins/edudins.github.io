@@ -9,18 +9,14 @@ html {
 }
 
 body {
-    /*
-    Default body has margin, wanted the page to look full.
-    */
+    /* Remove the default margin so the page fills the window. */
     margin: 0;
     background: linear-gradient(-45deg, black, #2b2255, black);
     font-family: 'Heebo', sans-serif;
 }
 
 img {
-    /*
-    Don't set height! Messes up the tile.
-    */
+    /* Don't set a height: it distorts the project tiles. */
     width: 40rem;
     object-fit: contain;
 }
@@ -29,10 +25,7 @@ img {
 #navbar {
     background-color: whitesmoke;
     position: fixed;
-    /*
-    Sticky doesn't work, as the below box sits adjacent and I needed for it to sit underneath.
-    If I set position: fixed and set relative location to top: 0, left: 0 and right: 0;
-    */
+    /* Fixed rather than sticky, so that the content scrolls underneath. */
     top: 0;
     left: 0;
     right: 0;
@@ -59,18 +52,11 @@ img {
 }
 
 .nav-link {
-    /*
-    Initially I wanted to use "height" here to make sure that the link gets painted in fully from bottom to top. I then realized that I can use "align-items" in parent container to "stretch" to make this work.
-    */
+    /* The parent's "align-items: stretch" makes the hover background fill the navbar height. */
     padding: 0 1.5rem 0 1.5rem;
     display: flex;
     align-items: center;
     justify-content: space-around;
-    /*
-    To align vertically:
-    1) Set the height of container.
-    2) Flex it....
-    */
 }
 
 /* ===== welcome-section ===== */
@@ -156,7 +142,7 @@ img {
 }
 
 .profile-link-button-container {
-    /* Holds the link element. Had to center the link element. */
+    /* Centers the "More" link. */
     display: flex;
     flex-flow: row nowrap;
     justify-content: center;
@@ -166,7 +152,7 @@ img {
 
 #profile-link {
     display: inline-block;
-    /* Had to change it to "inline-block" so that can declare width and set it central */
+    /* inline-block so that a width can be set */
     background-color: white;
     color: black;
     text-transform: uppercase;
