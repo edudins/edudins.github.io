@@ -306,11 +306,15 @@ em {
 }
 
 /* ----- terminal: the live data window, built by terminal.js ----- */
-/* Keeps the tallest window's room, so the page doesn't move as the window grows and shrinks. */
+/* Keeps the tallest window's room, so the page doesn't move as the window grows and shrinks.
+   The text area gets shorter on a short screen, so that the home page fits without scrolling. */
 .terminal-slot {
+    --view-height: 17rem;
+    --view-height: clamp(8rem, 100dvh - 32rem, 17rem);
     width: 100%;
-    min-height: 30rem;
-    margin-top: var(--space-xl);
+    /* the text area and the rest of the window around it */
+    min-height: calc(var(--view-height) + 13rem);
+    margin-top: min(var(--space-xl), 3vh);
 }
 
 .terminal {
@@ -497,7 +501,7 @@ em {
    The minimum leaves room for an open list of files. */
 .terminal__view {
     min-height: 8rem;
-    max-height: 17rem;
+    max-height: var(--view-height);
     margin: var(--space-m) 0 var(--space-s);
     overflow-y: auto;
     scrollbar-width: thin;
@@ -669,7 +673,7 @@ em {
 /* ----- hero (#welcome-section): a prompt, a comment and the terminal window ----- */
 .hero {
     align-items: flex-start;
-    padding: 5rem var(--gutter) 3rem;
+    padding: calc(var(--navbar-height) + min(2.5rem, 3vh)) var(--gutter) min(3rem, 3vh);
     /* a soft glow for the terminal's glass to pick up */
     background: radial-gradient(40rem 22rem at 30% 70%, rgb(110 231 168 / 0.14), transparent 70%);
 }
