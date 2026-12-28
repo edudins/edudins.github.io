@@ -29,10 +29,15 @@ A change inside a subproject is made and committed in its own repo, never here.
 ```mermaid
 graph LR
     I["i18n/{lv,en,de,ru}.json<br/>texts"] --> BU[build.py]
+    SH["templates/head.html, navbar.html<br/>(shared)"] --> BU
     TI[templates/index.html] --> BU
+    TP["templates/projects.html, contact.html"] --> BU
     TC[templates/certificates.html] --> BU
     BU --> HOME["index.html<br/>{en,de,ru}/index.html<br/>(generated)"]
+    BU --> PC["projects/, contact/<br/>and in {en,de,ru}/<br/>(generated)"]
     BU --> CERT["certificates/index.html<br/>{en,de,ru}/certificates/index.html<br/>(generated)"]
+    PC --> S
+    PC --> SN
     HOME --> S[stylesheet.css]
     HOME --> SN["snow.css, settings.js, snow.js"]
     HOME --> TM[terminal/main.js]
@@ -53,12 +58,13 @@ After editing `templates/` or `i18n/`, run `python build.py` and commit the page
 | Change | File | Search for |
 |---|---|---|
 | Any visible text, page title, description | [i18n/](i18n/) (all four files) | the English wording in [en.json](i18n/en.json), then its key |
-| Home page markup, meta tags, JSON-LD | [templates/index.html](templates/index.html) | `<head>` |
-| Navbar, language menu (repeated in both templates) | [templates/](templates/) | `class="navbar"` |
+| Meta tags of every page | [templates/head.html](templates/head.html) | |
+| Navbar, language menu | [templates/navbar.html](templates/navbar.html) | `class="navbar"` |
+| Home page (About) markup, JSON-LD | [templates/index.html](templates/index.html) | `<head>` |
 | Hero heading | [templates/index.html](templates/index.html) | `<!-- Hero -->` |
-| Project cards, "More" button | [templates/index.html](templates/index.html) | `<!-- Project tiles -->` |
+| Project cards, "More" button | [templates/projects.html](templates/projects.html) | `<!-- Project tiles -->` |
 | Card pictures | `img/screen1.png` to `screen4.png`, in card order | |
-| Contact links, portrait | [templates/index.html](templates/index.html) | `<!-- Contact links -->` |
+| Contact links, portrait | [templates/contact.html](templates/contact.html) | `<!-- Contact links -->` |
 | Certificate cards and course names | [templates/certificates.html](templates/certificates.html); images in `img/<month>/` | `card--certificate` |
 | Certificate loading effect | [certificates.js](certificates.js), [certificates.css](certificates.css) | `PASSES` |
 | Snow on/off | [settings.js](settings.js) | `snow` |

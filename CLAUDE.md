@@ -7,7 +7,7 @@ subprojects. Update it in the same commit when you add, move or rename something
 ## The project
 - Personal portfolio of Edgars Dūdiņš, agentic solutions engineer.
 - Plain HTML and CSS, plus small scripts for the snow (`snow.js`) and the hero's terminal window
-  (`terminal/`: live Eurostat data as text files, and a mail program): `index.html`, `{en,de,ru}/index.html`, `stylesheet.css`, `img/`.
+  (`terminal/`: live Eurostat data as text files, and a mail program): the `index.html` pages, `stylesheet.css`, `img/`.
 - The `index.html` pages are generated: edit `templates/` (markup) and `i18n/` (texts), run
   `python build.py`, and commit the result. Never edit the pages by hand; `python build.py --check`
   reports pages that don't match.
@@ -44,5 +44,5 @@ See `SEO.md`.
 ### Do not change
 - Four languages: `index.html` is Latvian (the default); English, German and Russian are in
   `en/`, `de/` and `ru/`. Give every new text a key in all four `i18n/` files.
-- Pages: the home page (`index.html`) and `certificates/index.html`, each in all four languages.
-  New sections get their own page.
+- Pages: About (the home page), `projects/`, `certificates/` and `contact/`, each in all four
+  languages. New sections get their own page.

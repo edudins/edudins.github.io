@@ -65,9 +65,6 @@
 
 /* ========== 2. base ========== */
 html {
-    scroll-behavior: smooth;
-    /* Anchors land below the fixed navbar. */
-    scroll-padding-top: var(--navbar-height);
 }
 
 body {
@@ -99,8 +96,6 @@ em {
     box-sizing: border-box;
     min-height: 100vh;
     min-height: 100dvh;
-    /* The section fills the window, navbar included, so its anchor lands at the very top. */
-    scroll-margin-top: calc(-1 * var(--navbar-height));
     /* Equal room above and below, so the content centres in what the navbar leaves free. */
     padding: calc(var(--navbar-height) + var(--space-xl)) var(--space-m) var(--space-xl);
 }
@@ -750,7 +745,7 @@ em {
     margin: var(--space-xl) 0 7rem;
 }
 
-/* ----- contact (#contact-details) ----- */
+/* ----- contact ----- */
 .contact {
     color: var(--color-white);
 }
@@ -801,10 +796,6 @@ em {
 
 /* Visitors who ask for less motion. */
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
     *,
     *::before,
     *::after {

@@ -12,24 +12,46 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SITE = 'https://www.dudins.lv/'
 LANGUAGES = ['lv', 'en', 'de', 'ru']  # the first is the default and lives at the root
-PAGES = {'index.html': '', 'certificates.html': 'certificates/'}  # template: folder
+# template: (folder, menu item, the prefix of its title and description keys in i18n/)
+PAGES = {
+    'index.html': ('', 'about', ''),
+    'projects.html': ('projects/', 'work', 'projects_'),
+    'certificates.html': ('certificates/', 'certificates', 'certificates_'),
+    'contact.html': ('contact/', 'contact', 'contact_'),
+}
+PARTIALS = ['head', 'navbar']  # templates/<name>.html, placed where a page has {{name}}
+
+
+def fill(template, values):
+    source = (ROOT / 'templates' / template).read_text(encoding='utf-8')
+    # An unknown {{name}} stops the build with a KeyError that names it.
+    return re.sub(r'\{\{(\w+)\}\}', lambda match: values[match[1]], source)
 
 
 def render(template, language):
-    folder = ('' if language == LANGUAGES[0] else language + '/') + PAGES[template]
+    page, menu_item, prefix = PAGES[template]
+    home = '' if language == LANGUAGES[0] else language + '/'
+    folder = home + page
     values = json.loads((ROOT / 'i18n' / f'{language}.json').read_text(encoding='utf-8'))
     terminal = values.pop('terminal')
     values.update(
         lang=language,
         lang_code=language.upper(),
         url=SITE + folder,
+        page=page,
+        home='/' + home,
+        title=values[prefix + 'title'],
+        description=values[prefix + 'description'],
+        # Only the home page has a separate, shorter text for link previews.
+        social_description=values['social_description' if not prefix else prefix + 'description'],
         root='../' * folder.count('/'),
         terminal_json=json.dumps(terminal, ensure_ascii=False).replace('<', '\\u003c'),
         **{f'current_{code}': ' aria-current="page"' if code == language else '' for code in LANGUAGES},
+        **{f'current_{item}': ' aria-current="page"' if item == menu_item else '' for _, item, _ in PAGES.values()},
     )
-    source = (ROOT / 'templates' / template).read_text(encoding='utf-8')
-    # An unknown {{name}} stops the build with a KeyError that names it.
-    return ROOT / folder / 'index.html', re.sub(r'\{\{(\w+)\}\}', lambda match: values[match[1]], source)
+    for name in PARTIALS:
+        values[name] = fill(f'{name}.html', values)
+    return ROOT / folder / 'index.html', fill(template, values)
 
 
 def main():

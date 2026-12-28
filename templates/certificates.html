@@ -2,51 +2,11 @@
 <html lang="{{lang}}">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{certificates_title}}</title>
-    <meta name="description" content="{{certificates_description}}">
-    <link rel="stylesheet" href="{{root}}stylesheet.css">
-    <link rel="stylesheet" href="{{root}}snow.css">
-    <link rel="stylesheet" href="{{root}}certificates.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/a5531559ec.js" crossorigin="anonymous"></script>
-    <link rel='icon' href='{{root}}favicon.ico' type='image/x-icon'>
-    <link rel="canonical" href="{{url}}">
-    <link rel="alternate" hreflang="lv" href="https://www.dudins.lv/certificates/">
-    <link rel="alternate" hreflang="en" href="https://www.dudins.lv/en/certificates/">
-    <link rel="alternate" hreflang="de" href="https://www.dudins.lv/de/certificates/">
-    <link rel="alternate" hreflang="ru" href="https://www.dudins.lv/ru/certificates/">
-    <link rel="alternate" hreflang="x-default" href="https://www.dudins.lv/certificates/">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{{url}}">
-    <meta property="og:title" content="{{certificates_title}}">
-    <meta property="og:description" content="{{certificates_description}}">
-    <meta property="og:image" content="https://www.dudins.lv/img/profile.png">
-    <meta property="og:image:alt" content="{{portrait_alt}}">
-    <meta name="twitter:card" content="summary">
+{{head}}    <link rel="stylesheet" href="{{root}}certificates.css">
 </head>
 
 <body>
-    <!-- Fixed top navigation -->
-    <nav class="navbar" aria-label="{{menu_label}}">
-        <details class="lang-menu">
-            <summary class="lang-menu__toggle" aria-label="{{change_language}}: {{lang_code}}">{{lang_code}}</summary>
-            <ul class="lang-menu__list">
-                <li><a class="lang-menu__link" href="/certificates/" hreflang="lv" lang="lv"{{current_lv}}>Latviešu</a></li>
-                <li><a class="lang-menu__link" href="/en/certificates/" hreflang="en" lang="en"{{current_en}}>English</a></li>
-                <li><a class="lang-menu__link" href="/de/certificates/" hreflang="de" lang="de"{{current_de}}>Deutsch</a></li>
-                <li><a class="lang-menu__link" href="/ru/certificates/" hreflang="ru" lang="ru"{{current_ru}}>Русский</a></li>
-            </ul>
-        </details>
-        <a href="../#welcome-section" class="navbar__link"><span>{{nav_about}}</span></a>
-        <a href="../#projects" class="navbar__link"><span>{{nav_work}}</span></a>
-        <a href="./" class="navbar__link" aria-current="page"><span>{{nav_certificates}}</span></a>
-        <a href="../#contact-details" class="navbar__link"><span>{{nav_contact}}</span></a>
-    </nav>
-
+{{navbar}}
     <main>
         <section class="projects">
             <h1 class="section-title projects__title">{{nav_certificates}}</h1>

@@ -6,7 +6,7 @@ In 2019 I decided to return to Latvia and begin studies at university. I chose I
 
 This is the source of my portfolio, live at [www.dudins.lv](https://www.dudins.lv). I hope you enjoy exploring it.
 
-I love talking about programming. If you do too, [get in touch](https://www.dudins.lv/#contact-details).
+I love talking about programming. If you do too, [get in touch](https://www.dudins.lv/contact/).
 
 ## Running it locally
 

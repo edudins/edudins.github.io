@@ -2,31 +2,7 @@
 <html lang="{{lang}}">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{title}}</title>
-    <meta name="description" content="{{description}}">
-    <link rel="stylesheet" href="{{root}}stylesheet.css">
-    <link rel="stylesheet" href="{{root}}snow.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/a5531559ec.js" crossorigin="anonymous"></script>
-    <link rel='icon' href='{{root}}favicon.ico' type='image/x-icon'>
-    <link rel="canonical" href="{{url}}">
-    <link rel="alternate" hreflang="lv" href="https://www.dudins.lv/">
-    <link rel="alternate" hreflang="en" href="https://www.dudins.lv/en/">
-    <link rel="alternate" hreflang="de" href="https://www.dudins.lv/de/">
-    <link rel="alternate" hreflang="ru" href="https://www.dudins.lv/ru/">
-    <link rel="alternate" hreflang="x-default" href="https://www.dudins.lv/">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{{url}}">
-    <meta property="og:title" content="{{title}}">
-    <meta property="og:description" content="{{social_description}}">
-    <meta property="og:image" content="https://www.dudins.lv/img/profile.png">
-    <meta property="og:image:alt" content="{{portrait_alt}}">
-    <meta name="twitter:card" content="summary">
-    <script type="application/ld+json">
+{{head}}    <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Person",
@@ -44,88 +20,12 @@
 </head>
 
 <body>
-    <!-- Fixed top navigation -->
-    <nav class="navbar" aria-label="{{menu_label}}">
-        <details class="lang-menu">
-            <summary class="lang-menu__toggle" aria-label="{{change_language}}: {{lang_code}}">{{lang_code}}</summary>
-            <ul class="lang-menu__list">
-                <li><a class="lang-menu__link" href="/" hreflang="lv" lang="lv"{{current_lv}}>Latviešu</a></li>
-                <li><a class="lang-menu__link" href="/en/" hreflang="en" lang="en"{{current_en}}>English</a></li>
-                <li><a class="lang-menu__link" href="/de/" hreflang="de" lang="de"{{current_de}}>Deutsch</a></li>
-                <li><a class="lang-menu__link" href="/ru/" hreflang="ru" lang="ru"{{current_ru}}>Русский</a></li>
-            </ul>
-        </details>
-        <a href="#welcome-section" class="navbar__link"><span>{{nav_about}}</span></a>
-        <a href="#projects" class="navbar__link"><span>{{nav_work}}</span></a>
-        <a href="certificates/" class="navbar__link"><span>{{nav_certificates}}</span></a>
-        <a href="#contact-details" class="navbar__link"><span>{{nav_contact}}</span></a>
-    </nav>
-
+{{navbar}}
     <main>
         <!-- Hero -->
-        <section id="welcome-section" class="screen hero">
+        <section class="screen hero">
             <h1 class="hero__title">{{greeting}} <em>{{first_name}}</em>.</h1>
             <p class="hero__subtitle">{{intro}} <em>{{role}}</em>.</p>
-        </section>
-
-        <!-- Project tiles -->
-        <section id="projects" class="projects">
-            <h2 class="section-title projects__title">{{projects_heading}}</h2>
-            <div class="projects__grid">
-                <a href="/bubble-fix/" class="card" target="_blank" rel="noopener">
-                    <img src="{{root}}img/screen1.png" alt="bubble-fix: {{bubble_text}}" width="1000" height="474" loading="lazy" class="card__image">
-                    <div class="card__caption">
-                        <p>
-                            <span class="snippet">{ </span>bubble-fix<span class="snippet"> }</span>
-                        </p>
-                        <p class="card__description">{{bubble_text}}</p>
-                    </div>
-                </a>
-                <a href="/talent-application/" class="card" target="_blank" rel="noopener">
-                    <img src="{{root}}img/screen2.png" alt="{{talent_name}}: {{talent_text}}" width="1000" height="475" loading="lazy" class="card__image">
-                    <div class="card__caption">
-                        <p>
-                            <span class="snippet">{ </span>{{talent_name}}<span class="snippet"> }</span>
-                        </p>
-                        <p class="card__description">{{talent_text}}</p>
-                    </div>
-                </a>
-                <a href="https://codepen.io/dudonart/full/bGEJeRN" class="card" target="_blank" rel="noopener">
-                    <img src="{{root}}img/screen3.png" alt="{{product_name}}: {{product_text}}" width="1000" height="475" loading="lazy" class="card__image">
-                    <div class="card__caption">
-                        <p>
-                            <span class="snippet">{ </span>{{product_name}}<span class="snippet"> }</span>
-                        </p>
-                        <p class="card__description">{{product_text}}</p>
-                    </div>
-                </a>
-                <a href="https://codepen.io/dudonart/full/MWKNaaR" class="card" target="_blank" rel="noopener">
-                    <img src="{{root}}img/screen4.png" alt="{{docs_name}}: {{docs_text}}" width="1000" height="475" loading="lazy" class="card__image">
-                    <div class="card__caption">
-                        <p>
-                            <span class="snippet">{ </span>{{docs_name}}<span class="snippet"> }</span>
-                        </p>
-                        <p class="card__description">{{docs_text}}</p>
-                    </div>
-                </a>
-            </div>
-            <div class="projects__actions">
-                <a href="https://codepen.io/dudonart" class="button"
-                    target="_blank" rel="noopener"><span class="snippet">&lt; </span>{{more}} <span class="snippet">/&gt;</span></a>
-            </div>
-        </section>
-
-        <!-- Contact links -->
-        <section id="contact-details" class="screen contact">
-            <h2 class="section-title">{{contact_heading}}</h2>
-            <img src="{{root}}img/profile.png" alt="{{portrait_alt}}" class="contact__portrait" width="400" height="602" loading="lazy">
-            <div class="contact__options">
-                <a href="mailto:edgars@dudins.lv" class="contact__link"><em class="fas fa-envelope"></em> {{email}}</a>
-                <a href="https://www.facebook.com/edgars.dudins" class="contact__link"><em class="fab fa-facebook-square"></em> facebook</a>
-                <a href="https://github.com/edudins" class="contact__link"><em class="fab fa-github"></em> github</a>
-                <a href="https://www.linkedin.com/in/edgars-dudins-42a98217/" class="contact__link"><em class="fab fa-linkedin"></em> linkedin</a>
-            </div>
-            <p class="contact__footnote"><em>{{footnote}}</em></p>
         </section>
     </main>
     <script type="application/json" id="terminal-text">{{terminal_json}}</script>
