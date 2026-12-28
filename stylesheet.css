@@ -1,9 +1,26 @@
-/* fcc-portfolio-page */
+/*
+ * Portfolio stylesheet. Author: Edgars Dūdiņš.
+ *
+ * Order: 1. tokens, 2. base, 3. layout, 4. components, 5. sections, 6. utilities.
+ *
+ * Conventions
+ * - Style with classes, never ids. Ids are only anchors for links.
+ * - BEM naming: .block, .block__element, .block--modifier; lower case, hyphenated words.
+ * - A component is reusable anywhere; a section (.hero, .projects, .contact) places it on the page.
+ * - Colours, spacing, radius, type sizes and transitions come from the tokens in :root.
+ *   One-off control paddings, image widths and flag colours stay literal.
+ * - A block's media queries sit right after it. Breakpoints: 900px (narrow), 600px (phone).
+ *   CSS variables don't work inside @media, so write the number.
+ *
+ * Adding a component
+ * 1. Add it under "components" with one comment line saying what it is.
+ * 2. Name it .block, its parts .block__part, its variants .block--variant.
+ * 3. Use tokens; add a new token only if the value will be shared.
+ * 4. Put its hover states and media queries directly below it.
+ * 5. Use it in all four pages: index.html and {en,de,ru}/index.html.
+ */
 
-/* author: Edgars Dūdiņš */
-/* version: 2.02 revised: 25-08-2020 */
-
-/* ===== tokens ===== */
+/* ========== 1. tokens ========== */
 :root {
     /* colours */
     --color-black: black;
@@ -42,7 +59,7 @@
     --transition-fast: 0.1s linear;
 }
 
-/* ===== elements ===== */
+/* ========== 2. base ========== */
 html {
     scroll-behavior: smooth;
 }
@@ -54,15 +71,22 @@ body {
     font-family: var(--font-family);
 }
 
-img {
-    /* Don't set a height: it distorts the project tiles. */
-    width: 40rem;
-    height: auto;
-    object-fit: contain;
+/* ========== 3. layout ========== */
+
+/* A full-height section with its content centred. */
+.screen {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: var(--gradient-screen);
 }
 
-/* ===== navbar ===== */
-#navbar {
+/* ========== 4. components ========== */
+
+/* ----- navbar ----- */
+.navbar {
     background-color: var(--color-surface);
     position: fixed;
     /* Fixed rather than sticky, so that the content scrolls underneath. */
@@ -73,40 +97,50 @@ img {
     z-index: 1;
     border-bottom: var(--border);
 
-    /* flex */
     display: flex;
     flex-flow: row nowrap;
     justify-content: flex-end;
     align-items: stretch;
 }
 
-#navbar a, #navbar a:visited {
-    text-decoration: none;
-    color: var(--color-black);
-}
-
-#navbar a:hover {
-    background-color: var(--color-black);
-    text-shadow: 0.0625em 0.0625em 0.125em var(--color-white);
-    color: var(--color-white);
-}
-
-.nav-link {
+.navbar__link {
     /* The parent's "align-items: stretch" makes the hover background fill the navbar height. */
-    padding: 0 var(--space-l) 0 var(--space-l);
+    padding: 0 var(--space-l);
     display: flex;
     align-items: center;
     justify-content: space-around;
 }
 
-/* Language menu: same look as the "More" button. */
+/* Every link in the bar, the language menu's included, looks and hovers the same. */
+.navbar__link,
+.navbar__link:visited,
+.lang-menu__link,
+.lang-menu__link:visited {
+    text-decoration: none;
+    color: var(--color-black);
+}
+
+.navbar__link:hover,
+.lang-menu__link:hover {
+    background-color: var(--color-black);
+    text-shadow: 0.0625em 0.0625em 0.125em var(--color-white);
+    color: var(--color-white);
+}
+
+@media (max-width: 900px) {
+    .navbar__link {
+        padding: 0 var(--space-xs);
+    }
+}
+
+/* ----- lang-menu: a button that opens a list of languages; a globe and flags on phones ----- */
 .lang-menu {
     position: relative;
     align-self: center;
     margin: 0 auto 0 0.75rem;
 }
 
-.lang-menu summary {
+.lang-menu__toggle {
     list-style: none;
     cursor: pointer;
     background-color: var(--color-white);
@@ -117,21 +151,21 @@ img {
     transition: background-color var(--transition-slow), color var(--transition-slow);
 }
 
-.lang-menu summary::-webkit-details-marker {
+.lang-menu__toggle::-webkit-details-marker {
     display: none;
 }
 
-.lang-menu summary::after {
+.lang-menu__toggle::after {
     content: " \25BE";
 }
 
-.lang-menu summary:hover,
-.lang-menu[open] summary {
+.lang-menu__toggle:hover,
+.lang-menu[open] .lang-menu__toggle {
     background-color: var(--color-black);
     color: var(--color-white);
 }
 
-.lang-menu ul {
+.lang-menu__list {
     position: absolute;
     top: calc(100% + 0.4rem);
     left: 0;
@@ -145,80 +179,103 @@ img {
     overflow: hidden;
 }
 
-#navbar .lang-menu a {
+.lang-menu__link {
     display: block;
     padding: 0.4rem var(--space-s);
 }
 
-#navbar .lang-menu a:hover {
-    background-color: var(--color-black);
-    color: var(--color-white);
-}
-
-#navbar .lang-menu a[aria-current="page"] {
+.lang-menu__link[aria-current="page"] {
     font-weight: bold;
 }
 
-/* ===== welcome-section ===== */
-#welcome-section {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+@media (max-width: 600px) {
+    /* A bare icon as tall as the bar, laid out like the other menu items. */
+    .lang-menu {
+        align-self: stretch;
+        margin-left: 0;
+    }
 
-    position: relative;
-    height: 100vh;
+    .lang-menu__toggle {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 0 0.75rem;
+        border: 0;
+        border-radius: 0;
+        background-color: transparent;
+        font-size: 0; /* hides the letters; the aria-label still names the button */
+    }
 
-    background: var(--gradient-screen);
+    .lang-menu__toggle::after {
+        content: "";
+        display: block;
+        width: 1.25rem;
+        height: 1.25rem;
+        background-color: currentColor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.5' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .lang-menu__list {
+        min-width: 0;
+    }
+
+    /* Each link is its flag; the language name stays for screen readers. */
+    .lang-menu__link {
+        font-size: 0;
+        padding: var(--space-xs) 0.7rem;
+    }
+
+    .lang-menu__link::before {
+        content: "";
+        display: block;
+        width: 2.25rem;
+        height: 1.5rem;
+        outline: 1px solid rgba(0, 0, 0, 0.3);
+    }
+
+    .lang-menu__link[aria-current="page"]::before {
+        outline: 2px solid var(--color-night);
+        outline-offset: 2px;
+    }
+
+    .lang-menu__link[hreflang="lv"]::before {
+        background: linear-gradient(#9e3039 40%, white 40% 60%, #9e3039 60%);
+    }
+
+    .lang-menu__link[hreflang="de"]::before {
+        background: linear-gradient(black 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6%);
+    }
+
+    .lang-menu__link[hreflang="ru"]::before {
+        background: linear-gradient(white 33.3%, #0039a6 33.3% 66.6%, #d52b1e 66.6%);
+    }
+
+    .lang-menu__link[hreflang="en"]::before {
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Cpath fill='%23012169' d='M0 0h60v40H0z'/%3E%3Cpath stroke='white' stroke-width='8' d='M0 0l60 40M60 0L0 40'/%3E%3Cpath stroke='%23c8102e' stroke-width='3' d='M0 0l60 40M60 0L0 40'/%3E%3Cpath stroke='white' stroke-width='13' d='M30 0v40M0 20h60'/%3E%3Cpath stroke='%23c8102e' stroke-width='8' d='M30 0v40M0 20h60'/%3E%3C/svg%3E") center / 100% 100%;
+    }
 }
 
-#welcome-title {
+/* ----- section-title: a centred golden heading ----- */
+.section-title {
     color: var(--color-accent);
-    font-size: var(--font-size-title);
-    margin: 0;
     text-align: center;
 }
 
-#welcome-subtitle {
-    margin: 0;
-    padding: 0 var(--space-m);
-    text-align: center;
-    color: var(--color-white);
-}
-
-/* ===== projects-section ===== */
-#projects {
-    /* Offset so that the #projects anchor lands below the 2.5rem-high fixed navbar. */
-    margin-top: calc(-1 * var(--navbar-height));
-    padding-top: var(--navbar-height);
-}
-
-.work-title {
-    color: var(--color-accent);
-    text-align: center;
-    margin: var(--space-2xl) 0 var(--space-s) 0;
-    padding: 0 var(--space-m);
-}
-
-.line-break {
+/* ----- divider: a golden rule under a title ----- */
+.divider {
     margin: 0 8rem var(--space-l) 8rem;
     border-bottom: 1px solid var(--color-accent);
 }
 
-.projects-container {
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: space-evenly;
-    align-items: baseline;
+/* ----- snippet: the { } and < /> characters, white until their card is hovered ----- */
+.snippet {
+    color: var(--color-white);
+    transition: color var(--transition-slow);
 }
 
-.project-title {
-    font-size: var(--font-size-label);
-    color: var(--color-black);
-    text-align: center;
-}
-
-.project-tile {
+/* ----- card: a linked tile with an image and a caption ----- */
+.card {
     background-color: var(--color-surface);
     border-radius: var(--radius-s);
     margin: var(--space-m);
@@ -231,30 +288,35 @@ img {
     transition: transform var(--transition-slow);
 }
 
-.project-tile:hover {
+.card:hover {
     transform: scale(1.010);
 }
 
-/* The { } and < /> characters: white until their tile is hovered. */
-.hover-snippet {
-    color: var(--color-white);
-    transition: color var(--transition-slow);
-}
-
-.project-tile:hover .hover-snippet {
+.card:hover .snippet {
     color: var(--color-accent-dark);
 }
 
-.profile-link-button-container {
-    /* Centers the "More" link. */
-    display: flex;
-    flex-flow: row nowrap;
-    justify-content: center;
-    margin-top: var(--space-xl);
-    margin-bottom: 7rem;
+.card__image {
+    /* "height: auto" overrides the height attribute, which would distort the picture. */
+    width: 40rem;
+    height: auto;
+    object-fit: contain;
 }
 
-#profile-link {
+.card__caption {
+    font-size: var(--font-size-label);
+    color: var(--color-black);
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .card__image {
+        width: 20rem;
+    }
+}
+
+/* ----- button ----- */
+.button {
     display: inline-block;
     /* inline-block so that a width can be set */
     background-color: var(--color-white);
@@ -262,7 +324,7 @@ img {
     text-transform: uppercase;
     text-align: center;
     width: 8rem;
-    padding: 0.2rem 0 0.2rem 0;
+    padding: 0.2rem 0;
     text-decoration: none;
     font-size: var(--font-size-label);
     border-radius: var(--radius-s);
@@ -271,64 +333,113 @@ img {
     transition: background-color var(--transition-slow), border var(--transition-slow), color var(--transition-slow);
 }
 
-#profile-link:hover {
+.button:hover {
     color: var(--color-white);
     background-color: var(--color-black);
     border: 1px solid var(--color-white);
 }
 
-/* ===== contact-details ===== */
-#contact-details {
-    background: var(--gradient-screen);
-    height: 100vh;
-    color: var(--color-white);
+/* ========== 5. sections ========== */
 
-    display: flex;
-    flex-flow: column nowrap;
-    justify-content: center;
-    align-items: center;
+/* ----- hero (#welcome-section) ----- */
+.hero {
+    position: relative;
 }
 
-#contact-title {
-    text-align: center;
+.hero__title {
     color: var(--color-accent);
-}
-
-#contact-footnote {
+    font-size: var(--font-size-title);
     margin: 0;
     text-align: center;
 }
 
-#my-portrait {
+.hero__subtitle {
+    margin: 0;
+    padding: 0 var(--space-m);
+    text-align: center;
+    color: var(--color-white);
+}
+
+@media (max-width: 900px) {
+    .hero__title {
+        font-size: var(--font-size-title-small);
+    }
+}
+
+/* ----- projects ----- */
+.projects {
+    /* Offset so that the #projects anchor lands below the fixed navbar. */
+    margin-top: calc(-1 * var(--navbar-height));
+    padding-top: var(--navbar-height);
+}
+
+.projects__title {
+    margin: var(--space-2xl) 0 var(--space-s) 0;
+    padding: 0 var(--space-m);
+}
+
+.projects__grid {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-evenly;
+    align-items: baseline;
+}
+
+/* Centres the "More" button. */
+.projects__actions {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    margin-top: var(--space-xl);
+    margin-bottom: 7rem;
+}
+
+/* ----- contact (#contact-details) ----- */
+.contact {
+    color: var(--color-white);
+}
+
+.contact__portrait {
     margin: 0 0 var(--space-xl) 0;
     display: block;
     width: 10rem;
+    height: auto;
+    object-fit: contain;
     border-radius: var(--radius-l);
     border: 2px solid var(--color-white);
 }
 
-.contact-options {
+.contact__options {
     display: flex;
     flex-flow: row wrap;
     justify-content: center;
 }
 
-.contact-options > a {
+.contact__link {
     text-decoration: none;
     color: var(--color-white);
-}
-
-.contact-contact {
     margin: var(--space-xs);
-
     transition: transform var(--transition-fast);
 }
 
-.contact-contact:hover {
+.contact__link:hover {
     transform: translateY(-10%);
 }
 
-/* ===== reduced motion ===== */
+@media (max-width: 900px) {
+    .contact__link {
+        margin: var(--space-2xs);
+    }
+}
+
+.contact__footnote {
+    margin: 0;
+    text-align: center;
+}
+
+/* ========== 6. utilities ========== */
+
+/* Visitors who ask for less motion. */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -336,93 +447,5 @@ img {
 
     * {
         transition: none !important;
-    }
-}
-
-/* ===== media query ===== */
-@media (max-width: 900px) {
-    #welcome-title {
-        font-size: var(--font-size-title-small);
-    }
-
-    .nav-link {
-        padding: 0 var(--space-xs);
-    }
-
-    .contact-contact {
-        margin: var(--space-2xs);
-    }
-
-    img {
-        width: 20rem;
-    }
-}
-
-/* ===== language menu on phones: a globe button and flags ===== */
-@media (max-width: 600px) {
-    /* A bare icon as tall as the bar, laid out like the other menu items. */
-    .lang-menu {
-        align-self: stretch;
-        margin-left: 0;
-    }
-
-    .lang-menu summary {
-        display: flex;
-        align-items: center;
-        height: 100%;
-        box-sizing: border-box;
-        padding: 0 0.75rem;
-        border: 0;
-        border-radius: 0;
-        background-color: transparent;
-        font-size: 0; /* hides the letters; the aria-label still names the button */
-    }
-
-    .lang-menu summary::after {
-        content: "";
-        display: block;
-        width: 1.25rem;
-        height: 1.25rem;
-        background-color: currentColor;
-        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.5' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E") center / contain no-repeat;
-    }
-
-    .lang-menu ul {
-        min-width: 0;
-    }
-
-    /* Each link is its flag; the language name stays for screen readers. */
-    #navbar .lang-menu a {
-        font-size: 0;
-        padding: var(--space-xs) 0.7rem;
-    }
-
-    #navbar .lang-menu a::before {
-        content: "";
-        display: block;
-        width: 2.25rem;
-        height: 1.5rem;
-        outline: 1px solid rgba(0, 0, 0, 0.3);
-    }
-
-    #navbar .lang-menu a[aria-current="page"]::before {
-        outline: 2px solid var(--color-night);
-        outline-offset: 2px;
-    }
-
-    #navbar .lang-menu a[hreflang="lv"]::before {
-        background: linear-gradient(#9e3039 40%, white 40% 60%, #9e3039 60%);
-    }
-
-    #navbar .lang-menu a[hreflang="de"]::before {
-        background: linear-gradient(black 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6%);
-    }
-
-    #navbar .lang-menu a[hreflang="ru"]::before {
-        background: linear-gradient(white 33.3%, #0039a6 33.3% 66.6%, #d52b1e 66.6%);
-    }
-
-    #navbar .lang-menu a[hreflang="en"]::before {
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Cpath fill='%23012169' d='M0 0h60v40H0z'/%3E%3Cpath stroke='white' stroke-width='8' d='M0 0l60 40M60 0L0 40'/%3E%3Cpath stroke='%23c8102e' stroke-width='3' d='M0 0l60 40M60 0L0 40'/%3E%3Cpath stroke='white' stroke-width='13' d='M30 0v40M0 20h60'/%3E%3Cpath stroke='%23c8102e' stroke-width='8' d='M30 0v40M0 20h60'/%3E%3C/svg%3E") center / 100% 100%;
     }
 }
