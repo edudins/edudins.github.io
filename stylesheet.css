@@ -524,8 +524,9 @@ em {
 
 @media (max-width: 600px) {
     .hero {
-        justify-content: flex-start;
+        /* Equal room above and below, so the content centres in what the navbar leaves free. */
         padding-top: calc(var(--navbar-height) + var(--space-xl));
+        padding-bottom: var(--space-xl);
     }
 }
 
