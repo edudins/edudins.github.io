@@ -176,12 +176,10 @@
 
     let latest; // the last command asked for, so a slow answer can't overwrite a newer one
     const BOOT = { steps: 24, every: 60 }; // the loading bar: how many steps, milliseconds each
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // The program "starting up": a loading bar, while the first figures are really being fetched.
     // Choosing a command cuts it short.
     function boot(name) {
-        if (calm) return run(name);
         let step = 0;
         let arrived = false;
         load(name).catch(() => {}).finally(() => { arrived = true; }); // run() reports a failure
