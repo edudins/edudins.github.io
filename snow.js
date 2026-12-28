@@ -1,5 +1,5 @@
 // Falling snow that settles on the golden headings and at the bottom of the page,
-// drifts in changing wind and is shaken loose by scrolling.
+// drifts in changing wind and is shaken loose by scrolling or shaking the phone.
 (function () {
     if (!(window.SITE_SETTINGS || {}).snow) return; // switched off in settings.js
 
@@ -32,6 +32,7 @@
     var floor, ledges = [];
     var width, height, flakes = [], loose = [];
     var wind = 0, targetWind = 30, nextGust = 0, last = null, lastScroll = window.scrollY;
+    var tilt = 0, lastPull = null, lastShake = 0; // from the phone's motion sensors
 
     function random(min, max) { return min + Math.random() * (max - min); }
 
@@ -190,7 +191,7 @@
 
     // Bigger flakes fall faster and catch more wind; dt is seconds since the last frame.
     function move(flake, dt, time) {
-        flake.vx += (wind * (flake.size / 7) - flake.vx) * dt * 1.5;
+        flake.vx += ((wind + tilt) * (flake.size / 7) - flake.vx) * dt * 1.5;
         flake.vy += (flake.fall - flake.vy) * dt * 2;
         flake.x += (flake.vx + Math.sin(time * 1.3 + flake.phase) * 12) * dt;
         flake.y += flake.vy * dt;
@@ -270,7 +271,11 @@
             flake.y = NAVBAR + (((flake.y - delta * 0.3 - NAVBAR) % span) + span) % span;
         });
 
-        // Part of the snow on screen is thrown up and falls again.
+        throwSnow(strength);
+    }
+
+    // Part of the snow on screen is thrown up and falls again; strength is up to 80.
+    function throwSnow(strength) {
         var share = Math.min(0.35, strength / 200);
         [floor].concat(ledges).forEach(function (surface) {
             var y = screenY(surface);
@@ -284,6 +289,46 @@
                 surface.heights[i] = h * (1 - share);
             });
         });
+    }
+
+    // Leaning the phone left or right blows the snow that way.
+    function onTilt(event) {
+        tilt = Math.max(-45, Math.min(45, event.gamma || 0)) * 4;
+    }
+
+    // A shake is a sudden change in the pull on the phone.
+    function onShake(event) {
+        var pull = event.accelerationIncludingGravity;
+        if (!pull || pull.x === null) return;
+        if (lastPull) {
+            var jolt = Math.abs(pull.x - lastPull.x) + Math.abs(pull.y - lastPull.y) + Math.abs(pull.z - lastPull.z);
+            if (jolt > 12 && event.timeStamp - lastShake > 250) {
+                lastShake = event.timeStamp;
+                floor.y = pageEnd();
+                throwSnow(Math.min(80, jolt * 3));
+            }
+        }
+        lastPull = { x: pull.x, y: pull.y, z: pull.z };
+    }
+
+    function listenToPhone() {
+        window.addEventListener('deviceorientation', onTilt);
+        window.addEventListener('devicemotion', onShake);
+    }
+
+    // iPhones only share their sensors after the visitor taps and agrees; others just do.
+    function askForSensors(event) {
+        if (event.target.closest('a, summary')) return; // don't interrupt links and menus
+        document.removeEventListener('click', askForSensors);
+        DeviceMotionEvent.requestPermission().then(function (answer) {
+            if (answer === 'granted') listenToPhone();
+        });
+    }
+
+    if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) {
+        document.addEventListener('click', askForSensors);
+    } else {
+        listenToPhone();
     }
 
     resize();
