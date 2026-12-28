@@ -541,6 +541,12 @@ em {
     margin: 0 auto;
 }
 
+/* A grid that ends its section (the certificates page) needs its own room below. */
+.projects__grid:last-child {
+    padding-bottom: var(--space-2xl);
+    margin-bottom: var(--space-2xl);
+}
+
 /* Centres the "More" button. */
 .projects__actions {
     display: flex;
