@@ -101,7 +101,8 @@ em {
     min-height: 100dvh;
     /* The section fills the window, navbar included, so its anchor lands at the very top. */
     scroll-margin-top: calc(-1 * var(--navbar-height));
-    padding: var(--navbar-height) var(--space-m) var(--space-2xl);
+    /* Equal room above and below, so the content centres in what the navbar leaves free. */
+    padding: calc(var(--navbar-height) + var(--space-xl)) var(--space-m) var(--space-xl);
 }
 
 /* ========== 4. components ========== */
