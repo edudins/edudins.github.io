@@ -221,7 +221,7 @@
                 () => { source.style.visibility = 'visible'; });
         } catch (error) {
             console.warn(error);
-            if (latest === name) type([header[0], text.error], header[0].length);
+            if (latest === name) type([header[0], text.error, `# ${error.name}: ${error.message}`], header[0].length);
         }
     }
 
