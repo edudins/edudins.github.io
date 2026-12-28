@@ -19,6 +19,7 @@
 
     const TEXT = {
         lv: {
+            connecting: 'savienojas ar Eurostat',
             title: 'Latvija skaitļos',
             'it-jobs': ['IT darbavietas', 'IT speciālisti, % no visiem nodarbinātajiem'],
             'women-in-it': ['sievietes IT', 'Sievietes starp IT speciālistiem'],
@@ -29,6 +30,7 @@
             rank: (place, total) => `Latvija: ${place}. vieta no ${total} ES valstīm`
         },
         en: {
+            connecting: 'connecting to Eurostat',
             title: 'Latvia in numbers',
             'it-jobs': ['IT jobs', 'IT specialists, % of all employed people'],
             'women-in-it': ['women in IT', 'Women among IT specialists'],
@@ -39,6 +41,7 @@
             rank: (place, total) => `Latvia ranks ${place} of ${total} EU countries`
         },
         de: {
+            connecting: 'Verbindung zu Eurostat',
             title: 'Lettland in Zahlen',
             'it-jobs': ['IT-Jobs', 'IT-Fachkräfte, Anteil aller Erwerbstätigen'],
             'women-in-it': ['Frauen in der IT', 'Frauenanteil unter IT-Fachkräften'],
@@ -49,6 +52,7 @@
             rank: (place, total) => `Lettland: Platz ${place} von ${total} EU-Ländern`
         },
         ru: {
+            connecting: 'соединение с Eurostat',
             title: 'Латвия в цифрах',
             'it-jobs': ['работа в ИТ', 'ИТ-специалисты, доля всех занятых'],
             'women-in-it': ['женщины в ИТ', 'Женщины среди ИТ-специалистов'],
@@ -163,6 +167,31 @@
     }
 
     let latest; // the last command asked for, so a slow answer can't overwrite a newer one
+    const BOOT = { steps: 24, every: 60 }; // the loading bar: how many steps, milliseconds each
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // The program "starting up": a loading bar, while the first figures are really being fetched.
+    // Choosing a command cuts it short.
+    function boot(name) {
+        if (calm) return run(name);
+        let step = 0;
+        let arrived = false;
+        load(name).catch(() => {}).finally(() => { arrived = true; }); // run() reports a failure
+        source.style.visibility = 'hidden';
+        timer = setInterval(() => {
+            const done = step / BOOT.steps;
+            screen.textContent = [
+                '$ ./eurostat',
+                '',
+                `== ${text.title.toUpperCase()} ==`,
+                '',
+                `${text.connecting}…`,
+                `${bar(done, 1)}  ${Math.round(done * 100)}%`
+            ].join('\n');
+            if (step < BOOT.steps) step++;
+            else if (arrived) run(name); // run() stops this timer
+        }, BOOT.every);
+    }
 
     async function run(name) {
         latest = name;
@@ -199,5 +228,5 @@
     terminal.append(titleBar, body);
     document.querySelector('.hero').append(terminal);
 
-    run('it-jobs');
+    boot('it-jobs');
 })();
