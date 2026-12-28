@@ -371,14 +371,24 @@ em {
 }
 
 .terminal:focus-within .terminal__idle,
-.terminal:not(:focus-within) .terminal__keys {
+.terminal:not(:focus-within) .terminal__name {
     display: none;
 }
 
-/* touch screens have no keyboard to talk about */
+/* keeps its room, so nothing jumps on click */
+.terminal:not(:focus-within) .terminal__hint {
+    visibility: hidden;
+}
+
+/* touch screens have no keyboard to talk about: always the program's name */
 @media (hover: none) {
-    .terminal__hint {
+    .terminal__hint,
+    .terminal .terminal__idle {
         display: none;
+    }
+
+    .terminal .terminal__name {
+        display: inline;
     }
 }
 

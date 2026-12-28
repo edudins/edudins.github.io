@@ -19,7 +19,7 @@
 
     const TEXT = {
         lv: {
-            idle: 'klikšķini šeit, lai lietotu tastatūru',
+            idle: 'Ieklikšķini terminālī, lai vadītu…',
             keys: '←→ izvēlēties · Enter palaist · Esc iziet',
             connecting: 'savienojas ar Eurostat',
             title: 'Latvija skaitļos',
@@ -32,7 +32,7 @@
             rank: (place, total) => `Latvija: ${place}. vieta no ${total} ES valstīm`
         },
         en: {
-            idle: 'click here to use the keyboard',
+            idle: 'Click the terminal to control it…',
             keys: '←→ choose · Enter run · Esc leave',
             connecting: 'connecting to Eurostat',
             title: 'Latvia in numbers',
@@ -45,7 +45,7 @@
             rank: (place, total) => `Latvia ranks ${place} of ${total} EU countries`
         },
         de: {
-            idle: 'hier klicken, um die Tastatur zu nutzen',
+            idle: 'Ins Terminal klicken zum Steuern…',
             keys: '←→ wählen · Enter starten · Esc verlassen',
             connecting: 'Verbindung zu Eurostat',
             title: 'Lettland in Zahlen',
@@ -58,7 +58,7 @@
             rank: (place, total) => `Lettland: Platz ${place} von ${total} EU-Ländern`
         },
         ru: {
-            idle: 'нажмите здесь, чтобы управлять с клавиатуры',
+            idle: 'Нажмите на терминал для управления…',
             keys: '←→ выбор · Enter запуск · Esc выход',
             connecting: 'соединение с Eurostat',
             title: 'Латвия в цифрах',
@@ -140,7 +140,9 @@
     }
 
     const terminal = element('div', 'terminal');
-    const titleBar = element('div', 'terminal__bar', `eurostat: ${text.title}`);
+    // The bar asks to be clicked; once the window is in use it names the program. CSS picks one.
+    const titleBar = element('div', 'terminal__bar');
+    titleBar.append(element('span', 'terminal__idle', text.idle), element('span', 'terminal__name', `eurostat: ${text.title}`));
     const body = element('div', 'terminal__body');
     const menu = element('div', 'terminal__menu');
     const output = element('pre', 'terminal__output');
@@ -230,9 +232,7 @@
         button.addEventListener('click', () => run(name));
         menu.append(button);
     });
-    // Which keys work. CSS shows the one that fits: window in use or not.
-    const hint = element('p', 'terminal__hint');
-    hint.append(element('span', 'terminal__idle', text.idle), element('span', 'terminal__keys', text.keys));
+    const hint = element('p', 'terminal__hint', text.keys); // shown while the window is in use
     body.append(menu, output, source, hint, spoken);
     terminal.append(titleBar, body);
 
