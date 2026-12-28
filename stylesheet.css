@@ -98,6 +98,12 @@ img {
 }
 
 /* ===== projects-section ===== */
+#projects {
+    /* Offset so that the #projects anchor lands below the 2.5rem-high fixed navbar. */
+    margin-top: -2.5rem;
+    padding-top: 2.5rem;
+}
+
 .work-title {
     color: #ffcb00;
     text-align: center;
@@ -135,23 +141,18 @@ img {
     transition: transform 0.5s linear;
 }
 
+.project-tile:hover {
+    transform: scale(1.010);
+}
+
+/* The { } and < /> characters: white until their tile is hovered. */
 .hover-snippet {
     color: white;
     transition: color 0.5s linear;
 }
 
-.project-tile:hover {
-    /* hover-effect */
-    transform: scale(1.010);
-}
-
-.project-tile:hover .hover-snippet { color: #014C51; }
-/* ^ If the element is somewhere inside the container ^ */
-
-#projects {
-    /* A way to get to a hash anchor while positioning it at the border of the navbar. Navbar is 2.5rem high. */
-    margin-top: -2.5rem;
-    padding-top: 2.5rem;
+.project-tile:hover .hover-snippet {
+    color: #014C51;
 }
 
 .profile-link-button-container {
@@ -186,7 +187,7 @@ img {
     border: 1px solid white;
 }
 
-/* ===== contact-details ====== */
+/* ===== contact-details ===== */
 #contact-details {
     background: linear-gradient(-45deg, #0C5F75, black);
     height: 100vh;
@@ -238,7 +239,6 @@ img {
 }
 
 /* ===== media query ===== */
-
 @media (max-width: 900px) {
     #welcome-title {
         font-size: 1.5rem;
