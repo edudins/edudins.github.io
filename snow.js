@@ -3,8 +3,8 @@
 (function () {
     if (!(window.SITE_SETTINGS || {}).snow) return; // switched off in settings.js
 
-    // Elements whose flat top edge catches snow. Add the class "snow-ledge" to include another.
-    var LEDGES = '.divider, .card, .button, .contact__portrait, .snow-ledge';
+    // Elements whose flat top edge catches snow.
+    var LEDGES = '.card, .button, .contact__portrait, .terminal';
     var NAVBAR = 40;     // flakes appear just under the navbar
     var COLUMN = 6;      // width of one slice of lying snow, px
     var LEDGE_MAX = 14;  // most snow an edge can hold, px

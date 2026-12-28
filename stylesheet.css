@@ -289,6 +289,101 @@ em {
     color: var(--color-accent);
 }
 
+/* ----- terminal: the live data window, built by terminal.js ----- */
+.terminal {
+    box-sizing: border-box;
+    width: min(100%, 42rem);
+    margin-top: var(--space-xl);
+    padding: var(--space-m) var(--space-l);
+    border: var(--border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+    font-size: var(--font-size-small);
+}
+
+.terminal__menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-l);
+}
+
+/* The commands are buttons underneath (they run something), dressed as terminal links. */
+.terminal__command {
+    padding: var(--space-2xs) 0;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+}
+
+.terminal__command::before {
+    content: "./" / "";
+    opacity: 0.5;
+}
+
+/* the one on screen */
+.terminal__command[aria-pressed="true"] {
+    color: var(--color-white);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.terminal__command[aria-pressed="true"]::before {
+    content: "> " / "";
+    color: var(--color-accent);
+    opacity: 1;
+}
+
+.terminal__command:hover,
+.terminal__command[aria-pressed="true"]:hover {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+}
+
+.terminal__output {
+    min-height: 11.9rem; /* room for the longest answer, so the page doesn't jump */
+    margin: var(--space-m) 0 var(--space-s);
+    white-space: pre-wrap;
+    font: inherit;
+    line-height: 1.7;
+}
+
+/* the cursor */
+.terminal__screen::after {
+    content: "\2588" / "";
+    color: var(--color-accent);
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Each whole answer, for screen readers only. */
+.terminal__spoken {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.terminal__source {
+    color: var(--color-muted);
+}
+
+@media (max-width: 600px) {
+    .terminal {
+        padding: var(--space-s);
+        font-size: 0.75rem;
+    }
+}
+
 /* ----- card: a linked tile with an image beside its name and description ----- */
 .card {
     display: grid;
