@@ -47,6 +47,7 @@ function start(name) {
     clearInterval(booting);
     screen.stop();
     source.style.visibility = 'hidden';
+    source.hidden = name === 'mail'; // the mail has no source line to keep room for
     menu.querySelectorAll('[data-file]').forEach(node => {
         node.setAttribute('aria-pressed', node.dataset.file === name);
         node.closest('.terminal__folder')?.classList.toggle('terminal__folder--current',
@@ -201,7 +202,9 @@ terminal.addEventListener('keydown', event => {
 terminal.addEventListener('click', () => {
     if (!terminal.contains(document.activeElement)) terminal.focus({ preventScroll: true });
 });
-document.querySelector('.hero').append(terminal);
+const slot = element('div', 'terminal-slot'); // holds the window's place on the page
+slot.append(terminal);
+document.querySelector('.hero').append(slot);
 
 // The machine "starting up": a loading bar, while the first figures are really being fetched.
 // Choosing anything cuts it short.

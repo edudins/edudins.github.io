@@ -311,10 +311,16 @@ em {
 }
 
 /* ----- terminal: the live data window, built by terminal.js ----- */
+/* Keeps the tallest window's room, so the page doesn't move as the window grows and shrinks. */
+.terminal-slot {
+    width: 100%;
+    min-height: 30rem;
+    margin-top: var(--space-xl);
+}
+
 .terminal {
     box-sizing: border-box;
     width: min(100%, 42rem);
-    margin-top: var(--space-xl);
     overflow: hidden;
     border: 1px solid rgb(207 233 218 / 0.18);
     border-radius: var(--radius-m);
@@ -480,9 +486,11 @@ em {
     white-space: pre-wrap;
 }
 
-/* A screen of fixed height, so the page doesn't jump; longer texts scroll inside it. */
+/* The screen is as tall as its text, so no empty lines trail it; longer texts scroll inside it.
+   The minimum leaves room for an open list of files. */
 .terminal__view {
-    height: 17rem;
+    min-height: 8rem;
+    max-height: 17rem;
     margin: var(--space-m) 0 var(--space-s);
     overflow-y: auto;
     scrollbar-width: thin;
@@ -544,8 +552,11 @@ em {
 }
 
 @media (max-width: 600px) {
-    .terminal {
+    .terminal-slot {
         margin-top: var(--space-m); /* the hero has to fit a small phone */
+    }
+
+    .terminal {
         font-size: 0.75rem;
     }
 
