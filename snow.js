@@ -1,7 +1,6 @@
 // Falling snow that piles up, drifts in changing wind and is shaken loose by scrolling.
 (function () {
-    var settings = window.SITE_SETTINGS || {};
-    if (!settings.snow || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!(window.SITE_SETTINGS || {}).snow) return; // switched off in settings.js
 
     var NAVBAR = 40;      // flakes appear just under the navbar
     var COLUMN = 8;       // width of one slice of the pile, px
@@ -18,6 +17,7 @@
     layer.appendChild(svg);
     document.body.appendChild(layer);
 
+    // The pile is a list of heights, one for each narrow column of the screen.
     var width, height, maxPile, pile = [], flakes = [], loose = [];
     var wind = 0, targetWind = 30, nextGust = 0, last = null, lastScroll = window.scrollY;
 
@@ -33,6 +33,7 @@
         return { el: el, size: size, x: x, y: y, vx: 0, vy: 0, fall: 18 + size * 6, phase: random(0, 6.3) };
     }
 
+    // Fit the pile and the number of flakes to the window.
     function resize() {
         width = layer.clientWidth;
         height = layer.clientHeight;
@@ -51,6 +52,7 @@
         return Math.max(0, Math.min(pile.length - 1, Math.round(x / COLUMN)));
     }
 
+    // A landed flake raises its column and both neighbours.
     function land(flake) {
         var i = columnAt(flake.x);
         [[-1, 0.25], [0, 0.5], [1, 0.25]].forEach(function (spread) {
@@ -87,6 +89,7 @@
         path.setAttribute('d', d + ' L' + (pile.length - 1) * COLUMN + ' ' + base + ' Z');
     }
 
+    // Bigger flakes fall faster and catch more wind; dt is seconds since the last frame.
     function move(flake, dt, time) {
         flake.vx += (wind * (flake.size / 7) - flake.vx) * dt * 1.5;
         flake.vy += (flake.fall - flake.vy) * dt * 2;
