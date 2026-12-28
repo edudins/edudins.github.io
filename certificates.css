@@ -1,0 +1,16 @@
+/* Loading effect of the certificate images. Drawing is in certificates.js. */
+.card--certificate {
+    position: relative; /* the loader is placed against its card */
+}
+
+.certificate-loader {
+    position: absolute;
+    background-color: var(--color-background); /* hides the image until loading starts */
+    pointer-events: none; /* clicks go to the card's link */
+}
+
+@media print {
+    .certificate-loader {
+        display: none;
+    }
+}
