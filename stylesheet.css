@@ -148,11 +148,12 @@ em {
     color: var(--color-background);
 }
 
-.navbar__link[aria-current="page"] {
+/* the page or, set by navbar.js, the section being read */
+.navbar__link[aria-current] {
     color: var(--color-accent);
 }
 
-.navbar__link[aria-current="page"]:hover {
+.navbar__link[aria-current]:hover {
     color: var(--color-background);
 }
 
