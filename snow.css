@@ -1,0 +1,27 @@
+/* Snow look. Movement is in snow.js, the on/off switch in settings.js. */
+.snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none; /* clicks go through to the page */
+    z-index: 0;           /* under the navbar */
+}
+
+.snow-flake {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, white 40%, rgba(255, 255, 255, 0) 72%);
+    will-change: transform;
+}
+
+.snow-pile {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    fill: #eef4fb;
+    opacity: 0.92;
+    filter: drop-shadow(0 -2px 4px rgba(255, 255, 255, 0.35));
+}
