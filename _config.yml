@@ -1,5 +1,6 @@
 exclude:
   - CLAUDE.md
+  - MAP.md
   - SEO.md
   - build.py
   - i18n

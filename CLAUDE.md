@@ -1,5 +1,9 @@
 # Portfolio: instructions for AI agents
 
+## Find your way
+Read [MAP.md](MAP.md) before searching the code: it says which file to change, here and in the
+subprojects. Update it in the same commit when you add, move or rename something it lists.
+
 ## The project
 - Personal portfolio of Edgars Dūdiņš, agentic solutions engineer.
 - Plain HTML and CSS, plus small scripts for the snow (`snow.js`) and the hero's terminal window
