@@ -2,6 +2,7 @@ body {
   margin: 0;
 }
 .plot {
+    display: block;
     background-color: #DCF0FE;
     width: 100vw;
     height: 100vh;
