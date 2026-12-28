@@ -3,7 +3,6 @@
 // A canvas covers the image while this happens and is then removed, so the image itself is
 // never touched: without this script, or if anything fails, it simply shows.
 (function () {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!window.IntersectionObserver) return;
 
     var PASSES = [32, 16, 8, 4, 2]; // pixel block size of each pass, in screen (CSS) pixels
