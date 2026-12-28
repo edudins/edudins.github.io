@@ -18,6 +18,7 @@ body {
 img {
     /* Don't set a height: it distorts the project tiles. */
     width: 40rem;
+    height: auto;
     object-fit: contain;
 }
 
