@@ -37,3 +37,5 @@ See `SEO.md`.
 ### Do not change
 - Four languages: `index.html` is Latvian (the default); English, German and Russian are in
   `en/`, `de/` and `ru/`. Make every content change in all four.
+- Pages: the home page (`index.html`) and `certificates/index.html`, each in all four languages.
+  New sections get their own page.

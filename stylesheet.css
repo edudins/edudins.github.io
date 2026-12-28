@@ -143,6 +143,21 @@ em {
     color: var(--color-background);
 }
 
+.navbar__link[aria-current="page"] {
+    color: var(--color-accent);
+}
+
+.navbar__link[aria-current="page"]:hover {
+    color: var(--color-background);
+}
+
+/* four links have to fit beside the globe */
+@media (max-width: 600px) {
+    .navbar__link {
+        font-size: 0.75rem;
+    }
+}
+
 @media (max-width: 900px) {
     .navbar__link {
         padding: 0 var(--space-xs);
@@ -429,6 +444,17 @@ em {
     }
 }
 
+/* a certificate card: the whole badge shows, and the course name is a heading */
+.card--certificate .card__image {
+    height: auto;
+    aspect-ratio: auto;
+}
+
+.card__title {
+    margin: var(--space-m) 0 0;
+    font-size: 1rem;
+}
+
 /* ----- button: an outlined link ----- */
 .button {
     padding: var(--space-xs) var(--space-l);
@@ -489,6 +515,14 @@ em {
 
 .hero__subtitle::before {
     content: "// " / "";
+}
+
+@media (max-width: 600px) {
+    .hero {
+        justify-content: flex-start;
+        min-height: 0;
+        padding-top: calc(var(--navbar-height) + var(--space-xl));
+    }
 }
 
 /* ----- projects ----- */
