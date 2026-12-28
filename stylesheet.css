@@ -370,6 +370,11 @@ em {
     box-shadow: 1.1rem 0 var(--color-line), 2.2rem 0 var(--color-line);
 }
 
+/* blinks to catch the eye, even with reduced motion on; it is gone once the window is in use */
+.terminal__idle {
+    animation: blink 1s steps(1) infinite !important;
+}
+
 .terminal__hint {
     margin: var(--space-s) 0 0;
     color: var(--color-muted);
