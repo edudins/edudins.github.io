@@ -226,6 +226,17 @@ img {
     transform: translateY(-10%);
 }
 
+/* ===== reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
 /* ===== media query ===== */
 @media (max-width: 900px) {
     #welcome-title {
