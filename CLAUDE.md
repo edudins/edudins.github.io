@@ -2,7 +2,7 @@
 
 ## The project
 - Personal portfolio of Edgars Dūdiņš, agentic solutions engineer.
-- Plain HTML and CSS: `index.html`, `stylesheet.css`, `img/`. No build step.
+- Plain HTML and CSS: `index.html`, `en/index.html`, `stylesheet.css`, `img/`. No build step.
 - Live at https://www.dudins.lv (GitHub Pages, `master` branch, root folder).
 
 ## Working rules
@@ -27,4 +27,5 @@
 See `SEO.md`.
 
 ### Do not change
-- `<html lang="lv">`: the owner wants the page language set to Latvian.
+- Two languages: `index.html` is Latvian (`lang="lv"`, the default), `en/index.html` is
+  English (`lang="en"`). Make every content change in both.
