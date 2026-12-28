@@ -7,18 +7,24 @@
     var NAVBAR = 40;     // flakes appear just under the navbar
     var COLUMN = 6;      // width of one slice of the snow on the floor, px
     var LETTER = 2;      // narrower slices on text, to follow the letter shapes
-    var MAX_LOOSE = 160; // most flakes thrown up by scrolling at once
-    var SVG = 'http://www.w3.org/2000/svg';
+    var MAX_LOOSE = 60;  // most flakes thrown up by scrolling at once
 
-    var layer = document.createElement('div');
+    // Everything is drawn on one canvas, which stays smooth where hundreds of elements don't.
+    var layer = document.createElement('canvas');
     layer.className = 'snow';
     layer.setAttribute('aria-hidden', 'true');
-    var svg = document.createElementNS(SVG, 'svg');
-    svg.setAttribute('class', 'snow-pile');
-    var path = document.createElementNS(SVG, 'path');
-    svg.appendChild(path);
-    layer.appendChild(svg);
     document.body.appendChild(layer);
+    var screen = layer.getContext('2d');
+
+    // One soft white dot, drawn once and copied for every flake.
+    var dot = document.createElement('canvas');
+    dot.width = dot.height = 32;
+    var pen = dot.getContext('2d');
+    var glow = pen.createRadialGradient(16, 16, 0, 16, 16, 16);
+    glow.addColorStop(0.5, 'white');
+    glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    pen.fillStyle = glow;
+    pen.fillRect(0, 0, 32, 32);
 
     // A surface is something snow can rest on, cut into narrow columns.
     // shape[i] is how far below y the column's top is (null = gap, snow falls through),
@@ -94,26 +100,30 @@
     }
 
     function makeFlake(x, y) {
-        var element = document.createElement('div');
         var size = random(3, 9);
-        element.className = 'snow-flake';
-        element.style.width = element.style.height = size + 'px';
-        element.style.opacity = random(0.5, 1);
-        layer.appendChild(element);
-        return { element: element, size: size, x: x, y: y, vx: 0, vy: 0, fall: 18 + size * 6, phase: random(0, 6.3) };
+        return { size: size, alpha: random(0.5, 1), x: x, y: y, vx: 0, vy: 0, fall: 18 + size * 6, phase: random(0, 6.3) };
+    }
+
+    // The page's full height, where the snow at the bottom lies.
+    function pageEnd() {
+        return document.documentElement.scrollHeight;
     }
 
     // Fit the surfaces and the number of flakes to the window.
     function resize() {
         width = layer.clientWidth;
         height = layer.clientHeight;
+        var sharpness = Math.min(window.devicePixelRatio || 1, 1.5);
+        layer.width = width * sharpness;
+        layer.height = height * sharpness;
+        screen.setTransform(sharpness, 0, 0, sharpness, 0, 0);
         var flat = new Array(Math.ceil(width / COLUMN) + 2).fill(0);
-        floor = makeSurface(0, document.documentElement.scrollHeight, COLUMN, flat, Math.min(90, height * 0.12));
+        floor = makeSurface(0, pageEnd(), COLUMN, flat, Math.min(90, height * 0.12));
         findLedges();
 
-        var wanted = Math.min(220, Math.round(width / 6));
+        var wanted = Math.min(160, Math.round(width / 8));
         while (flakes.length < wanted) flakes.push(makeFlake(random(0, width), random(NAVBAR, height)));
-        while (flakes.length > wanted) flakes.pop().element.remove();
+        flakes.length = wanted;
     }
 
     // Adds snow to a column and, less, to its neighbours.
@@ -154,26 +164,28 @@
         }
     }
 
-    // Path of the snow on one surface: one blob for every unbroken run of snowy columns.
-    function outline(surface) {
+    // Draws the snow on one surface: one blob for every unbroken run of snowy columns.
+    function drawSurface(surface) {
         var y = screenY(surface);
-        if (y < NAVBAR - 20 || y > height + 1) return '';
+        if (y < NAVBAR - 20 || y > height + 1) return;
 
-        var d = '', top = [], bottom = [];
+        var top = [], bottom = [];
         for (var i = 0; i <= surface.heights.length; i++) {
             var h = surface.heights[i];
             if (h > 0.4) {
                 var x = surface.x + i * surface.step;
                 var base = y + surface.shape[i];
-                top.push(x + ' ' + (base - h).toFixed(1));
-                bottom.unshift(x + ' ' + (base + (surface === floor ? 0 : 1)));
+                top.push([x, base - h]);
+                bottom.unshift([x, base + (surface === floor ? 0 : 1)]);
             } else if (top.length) {
-                d += 'M' + top.concat(bottom).join(' L') + ' Z ';
+                top.concat(bottom).forEach(function (point, k) {
+                    screen[k ? 'lineTo' : 'moveTo'](point[0], point[1]);
+                });
+                screen.closePath();
                 top = [];
                 bottom = [];
             }
         }
-        return d;
     }
 
     // Bigger flakes fall faster and catch more wind; dt is seconds since the last frame.
@@ -193,8 +205,9 @@
         return true;
     }
 
-    function show(flake) {
-        flake.element.style.transform = 'translate3d(' + flake.x + 'px,' + flake.y + 'px,0)';
+    function drawFlake(flake) {
+        screen.globalAlpha = flake.alpha;
+        screen.drawImage(dot, flake.x, flake.y, flake.size, flake.size);
     }
 
     function frame(now) {
@@ -209,6 +222,7 @@
             nextGust = time + random(3, 8);
         }
         wind += (targetWind - wind) * dt * 0.6;
+        screen.clearRect(0, 0, width, height);
 
         flakes.forEach(function (flake) {
             var previousY = flake.y;
@@ -218,7 +232,7 @@
                 flake.y = NAVBAR;
                 flake.vy = 0;
             }
-            show(flake);
+            drawFlake(flake);
         });
 
         // Flakes thrown up by scrolling disappear once they land.
@@ -227,17 +241,19 @@
             var previousY = flake.y;
             move(flake, dt, time);
             if (land(flake, previousY) || fallOut(flake)) {
-                flake.element.remove();
                 loose.splice(i, 1);
             } else {
-                show(flake);
+                drawFlake(flake);
             }
         }
 
-        floor.y = document.documentElement.scrollHeight;
         var surfaces = [floor].concat(ledges);
         surfaces.forEach(settle);
-        path.setAttribute('d', surfaces.map(outline).join(''));
+        screen.globalAlpha = 0.92;
+        screen.fillStyle = '#eef4fb';
+        screen.beginPath();
+        surfaces.forEach(drawSurface);
+        screen.fill();
         requestAnimationFrame(frame);
     }
 
@@ -246,6 +262,7 @@
         lastScroll = window.scrollY;
         var strength = Math.min(Math.abs(delta), 80);
         if (!strength) return;
+        floor.y = pageEnd();
 
         // Falling flakes shift with the page.
         var span = height - NAVBAR;
