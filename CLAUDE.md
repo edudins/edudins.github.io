@@ -2,7 +2,7 @@
 
 ## The project
 - Personal portfolio of Edgars Dūdiņš, agentic solutions engineer.
-- Plain HTML and CSS: `index.html`, `{en,de,ru}/index.html`, `stylesheet.css`, `img/`. No build step.
+- Plain HTML and CSS, plus a small script for the snow: `index.html`, `{en,de,ru}/index.html`, `stylesheet.css`, `img/`. No build step.
 - Live at https://www.dudins.lv (GitHub Pages, `master` branch, root folder).
 
 ## Working rules
@@ -25,6 +25,9 @@
 
 ### SEO
 See `SEO.md`.
+
+### Settings
+- `settings.js`: `snow: true/false` switches the snow effect (`snow.js`, `snow.css`).
 
 ### Do not change
 - Four languages: `index.html` is Latvian (the default); English, German and Russian are in
