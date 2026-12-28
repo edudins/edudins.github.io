@@ -2,7 +2,8 @@
 
 ## The project
 - Personal portfolio of Edgars Dūdiņš, agentic solutions engineer.
-- Plain HTML and CSS, plus a small script for the snow: `index.html`, `{en,de,ru}/index.html`, `stylesheet.css`, `img/`. No build step.
+- Plain HTML and CSS, plus small scripts for the snow (`snow.js`) and the hero's terminal window
+  (`terminal.js`, live Eurostat data): `index.html`, `{en,de,ru}/index.html`, `stylesheet.css`, `img/`. No build step.
 - Live at https://www.dudins.lv (GitHub Pages, `master` branch, root folder).
 
 ## Working rules
