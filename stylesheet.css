@@ -372,6 +372,7 @@ em {
 
 /* blinks to catch the eye, even with reduced motion on; it is gone once the window is in use */
 .terminal__idle {
+    color: var(--color-accent);
     animation: blink 1s steps(1) infinite !important;
 }
 
