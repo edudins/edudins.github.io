@@ -12,6 +12,10 @@
 - The repo is public: no secrets or private notes in any file.
 - Files that must not be served on the site go in `exclude` in `_config.yml`.
 
+## Project subpages
+This repo is `edudins/edudins.github.io`. Any other repo with GitHub Pages on is served at
+`www.dudins.lv/<repo>/`: link to it, do not copy its code here.
+
 ## Future instructions
 <!-- Owner: fill in as needed. Agents: an empty field means no instruction. -->
 
