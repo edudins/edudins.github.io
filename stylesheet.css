@@ -18,7 +18,7 @@
  * 2. Name it .block, its parts .block__part, its variants .block--variant.
  * 3. Use tokens; add a new token only if the value will be shared.
  * 4. Put its hover states and media queries directly below it.
- * 5. Use it in all four pages: index.html and {en,de,ru}/index.html.
+ * 5. Use it in templates/, with its texts in i18n/, then run build.py.
  */
 
 /* ========== 1. tokens ========== */

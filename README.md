@@ -10,7 +10,13 @@ I love talking about programming. If you do too, [get in touch](https://www.dudi
 
 ## Running it locally
 
-It is plain HTML and CSS with no build step. From the project folder:
+The site is plain HTML and CSS. The pages in each language are written from shared templates:
+
+- `templates/` holds the markup of each page, once.
+- `i18n/` holds the texts, one file per language.
+- `python build.py` puts them together. Commit the pages it writes; GitHub Pages serves them as they are.
+
+To see it, from the project folder:
 
 ```
 python -m http.server 8000

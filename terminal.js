@@ -6,7 +6,7 @@
     const BAR_LENGTH = matchMedia('(max-width: 600px)').matches ? 8 : 16; // shorter on phones
     const TYPING = { characters: 2, every: 20 }; // characters per step, milliseconds between steps
 
-    // To add a command: add its query here and its two texts to TEXT below.
+    // To add a command: add its query here and its two texts under "terminal" in i18n/*.json.
     const COMMANDS = {
         'it-jobs': { dataset: 'isoc_sks_itspt', query: 'unit=PC_EMP&lastTimePeriod=1' },
         'women-in-it': { dataset: 'isoc_sks_itsps', query: 'unit=PC&sex=F&lastTimePeriod=1' },
@@ -17,63 +17,9 @@
         'population': { dataset: 'demo_gind', query: 'indic_de=JAN&geo=LV&lastTimePeriod=5', trend: true }
     };
 
-    const TEXT = {
-        lv: {
-            idle: 'Ieklikšķini terminālī, lai vadītu…',
-            keys: '←→ izvēlēties · Enter palaist · Esc iziet',
-            connecting: 'savienojas ar Eurostat',
-            title: 'Latvija skaitļos',
-            'it-jobs': ['IT darbavietas', 'IT speciālisti, % no visiem nodarbinātajiem'],
-            'women-in-it': ['sievietes IT', 'Sievietes starp IT speciālistiem'],
-            'ai-adoption': ['MI uzņēmumos', 'Uzņēmumi (10+ darbinieki), kas izmanto MI'],
-            'population': ['iedzīvotāji', 'Latvijas iedzīvotāji gada sākumā'],
-            eu: 'ES vidēji', top: 'Līderis', loading: 'ielādē…', source: 'Avots',
-            error: 'Neizdevās ielādēt datus. Mēģiniet vēlreiz.',
-            rank: (place, total) => `Latvija: ${place}. vieta no ${total} ES valstīm`
-        },
-        en: {
-            idle: 'Click the terminal to control it…',
-            keys: '←→ choose · Enter run · Esc leave',
-            connecting: 'connecting to Eurostat',
-            title: 'Latvia in numbers',
-            'it-jobs': ['IT jobs', 'IT specialists, % of all employed people'],
-            'women-in-it': ['women in IT', 'Women among IT specialists'],
-            'ai-adoption': ['AI adoption', 'Companies (10+ staff) using AI'],
-            'population': ['population', 'Population of Latvia at the start of the year'],
-            eu: 'EU average', top: 'Leader', loading: 'loading…', source: 'Source',
-            error: 'Could not load the data. Please try again.',
-            rank: (place, total) => `Latvia ranks ${place} of ${total} EU countries`
-        },
-        de: {
-            idle: 'Ins Terminal klicken zum Steuern…',
-            keys: '←→ wählen · Enter starten · Esc verlassen',
-            connecting: 'Verbindung zu Eurostat',
-            title: 'Lettland in Zahlen',
-            'it-jobs': ['IT-Jobs', 'IT-Fachkräfte, Anteil aller Erwerbstätigen'],
-            'women-in-it': ['Frauen in der IT', 'Frauenanteil unter IT-Fachkräften'],
-            'ai-adoption': ['KI-Nutzung', 'Unternehmen (ab 10 Beschäftigten), die KI nutzen'],
-            'population': ['Bevölkerung', 'Einwohner Lettlands zum Jahresbeginn'],
-            eu: 'EU-Schnitt', top: 'Spitze', loading: 'lädt…', source: 'Quelle',
-            error: 'Daten konnten nicht geladen werden. Bitte erneut versuchen.',
-            rank: (place, total) => `Lettland: Platz ${place} von ${total} EU-Ländern`
-        },
-        ru: {
-            idle: 'Нажмите на терминал для управления…',
-            keys: '←→ выбор · Enter запуск · Esc выход',
-            connecting: 'соединение с Eurostat',
-            title: 'Латвия в цифрах',
-            'it-jobs': ['работа в ИТ', 'ИТ-специалисты, доля всех занятых'],
-            'women-in-it': ['женщины в ИТ', 'Женщины среди ИТ-специалистов'],
-            'ai-adoption': ['ИИ в компаниях', 'Компании (от 10 сотрудников), использующие ИИ'],
-            'population': ['население', 'Население Латвии на начало года'],
-            eu: 'в среднем по ЕС', top: 'Лидер', loading: 'загрузка…', source: 'Источник',
-            error: 'Не удалось загрузить данные. Попробуйте ещё раз.',
-            rank: (place, total) => `Латвия: ${place}-е место из ${total} стран ЕС`
-        }
-    };
-
     const lang = document.documentElement.lang;
-    const text = TEXT[lang];
+    // The page carries its language's texts (from i18n/).
+    const text = JSON.parse(document.getElementById('terminal-text').textContent);
     const number = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
     const country = new Intl.DisplayNames([lang], { type: 'region' });
     const cache = new Map();
@@ -131,7 +77,7 @@
         return [
             ...chart(rows.map(([label, value]) => [label, value, `${number.format(value)}%`])),
             '',
-            text.rank(place, ranked.length)
+            text.rank.replace('{place}', place).replace('{total}', ranked.length)
         ];
     }
 

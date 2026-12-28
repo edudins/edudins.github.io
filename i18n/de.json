@@ -1,0 +1,70 @@
+{
+    "title": "Edgars Dūdiņš | Ingenieur für agentische Lösungen",
+    "description": "Portfolio von Edgars Dūdiņš, Ingenieur für agentische Lösungen. Ausgewählte Webprojekte und Kontakt per E-Mail, GitHub oder LinkedIn.",
+    "social_description": "Portfolio von Edgars Dūdiņš: ausgewählte Webprojekte und Kontaktdaten.",
+    "portrait_alt": "Porträt von Edgars Dūdiņš",
+    "job_title": "Ingenieur für agentische Lösungen",
+    "menu_label": "Hauptmenü",
+    "change_language": "Sprache wechseln",
+    "nav_about": "Über mich",
+    "nav_work": "Arbeiten",
+    "nav_certificates": "Zertifikate",
+    "nav_contact": "Kontakt",
+    "greeting": "Hallo, ich heiße",
+    "first_name": "Edgars",
+    "intro": "Ich bin professioneller",
+    "role": "Ingenieur für agentische Lösungen",
+    "projects_heading": "Einige meiner Projekte",
+    "bubble_text": "bunte Kreise, verstreut auf einer hellblauen Fläche",
+    "survey_name": "umfrageformular",
+    "survey_text": "ein Umfrageformular mit Feldern für Name, E-Mail und Auswahlfragen",
+    "product_name": "produktseite",
+    "product_text": "eine Tesla-Produktseite mit Video und drei Preiskarten",
+    "docs_name": "technische-dokumentation",
+    "docs_text": "PHP-Dokumentation mit Seitenmenü und Codebeispielen",
+    "more": "Mehr",
+    "contact_heading": "Lass uns plaudern!",
+    "email": "E-Mail",
+    "footnote": "...Tee oder Kaffee?",
+    "certificates_title": "Zertifikate | Edgars Dūdiņš",
+    "certificates_description": "Kurszertifikate von Edgars Dūdiņš aus der Claude Academy: Claude, Claude Code, die Claude-Plattform und die Claude-API.",
+    "badge": "Abzeichen zum Kursabschluss",
+    "api_about": "Arbeiten mit der Claude-API: Prompting und Auswertung, Werkzeugnutzung, RAG, Agenten und MCP.",
+    "api_issued": "Claude Academy · Ausgestellt am 20. November 2026 · 67 Lektionen, 9 Std.",
+    "platform_about": "Claude in ein Produkt einbauen: vom ersten API-Aufruf bis zum selbstständig arbeitenden Agenten.",
+    "platform_issued": "Claude Academy · Ausgestellt am 4. November 2026 · 13 Lektionen, 1,5 Std.",
+    "action_about": "Claude Code für lange, unbeaufsichtigte Arbeit: Planmodus, CLAUDE.md, Berechtigungen, Hooks und Ergebnisprüfung.",
+    "action_issued": "Claude Academy · Ausgestellt am 29. Oktober 2026 · 9 Lektionen, 1 Std.",
+    "code101_about": "Grundlagen von Claude Code: Agentenschleife, Kontext, Werkzeuge und Berechtigungen, vom Erkunden bis zum Commit.",
+    "code101_issued": "Claude Academy · Ausgestellt am 28. Oktober 2026 · 12 Lektionen, 1,5 Std.",
+    "claude101_about": "Zusammenarbeit mit Claude: von der ersten Nachricht zum fertigen Ergebnis, mit Projekten, Artefakten und Skills.",
+    "claude101_issued": "Claude Academy · Ausgestellt am 28. Oktober 2026 · 9 Lektionen, 1,5 Std.",
+    "terminal": {
+        "idle": "Ins Terminal klicken zum Steuern…",
+        "keys": "←→ wählen · Enter starten · Esc verlassen",
+        "connecting": "Verbindung zu Eurostat",
+        "title": "Lettland in Zahlen",
+        "it-jobs": [
+            "IT-Jobs",
+            "IT-Fachkräfte, Anteil aller Erwerbstätigen"
+        ],
+        "women-in-it": [
+            "Frauen in der IT",
+            "Frauenanteil unter IT-Fachkräften"
+        ],
+        "ai-adoption": [
+            "KI-Nutzung",
+            "Unternehmen (ab 10 Beschäftigten), die KI nutzen"
+        ],
+        "population": [
+            "Bevölkerung",
+            "Einwohner Lettlands zum Jahresbeginn"
+        ],
+        "eu": "EU-Schnitt",
+        "top": "Spitze",
+        "loading": "lädt…",
+        "source": "Quelle",
+        "error": "Daten konnten nicht geladen werden. Bitte erneut versuchen.",
+        "rank": "Lettland: Platz {place} von {total} EU-Ländern"
+    }
+}

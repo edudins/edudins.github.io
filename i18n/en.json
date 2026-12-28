@@ -1,0 +1,70 @@
+{
+    "title": "Edgars Dūdiņš | Agentic Solutions Engineer",
+    "description": "Portfolio of Edgars Dūdiņš, a professional agentic solutions engineer. See selected web projects and get in touch by email, GitHub or LinkedIn.",
+    "social_description": "Portfolio of Edgars Dūdiņš: selected web projects and contact details.",
+    "portrait_alt": "Portrait of Edgars Dūdiņš",
+    "job_title": "Agentic Solutions Engineer",
+    "menu_label": "Main",
+    "change_language": "Change language",
+    "nav_about": "About",
+    "nav_work": "Work",
+    "nav_certificates": "Certificates",
+    "nav_contact": "Contact",
+    "greeting": "Hello, my name is",
+    "first_name": "Edgars",
+    "intro": "I am a professional",
+    "role": "agentic solutions engineer",
+    "projects_heading": "Some of my projects",
+    "bubble_text": "coloured circles scattered on a pale blue canvas",
+    "survey_name": "submission-form",
+    "survey_text": "a survey form with name, email and multiple-choice fields",
+    "product_name": "product-landing-page",
+    "product_text": "a Tesla product page with a video and three pricing cards",
+    "docs_name": "technical-documentation-page",
+    "docs_text": "PHP documentation with a sidebar menu and code examples",
+    "more": "More",
+    "contact_heading": "Let us have a chat!",
+    "email": "email",
+    "footnote": "...tea or coffee?",
+    "certificates_title": "Certificates | Edgars Dūdiņš",
+    "certificates_description": "Claude Academy course completion certificates of Edgars Dūdiņš: Claude, Claude Code, the Claude Platform and the Claude API.",
+    "badge": "Course completion badge",
+    "api_about": "Working with the Claude API: prompting and evaluation, tool use, RAG, agents and MCP.",
+    "api_issued": "Claude Academy · Issued November 20, 2026 · 67 lessons, 9 h",
+    "platform_about": "Building Claude into a product: from the first API call to an agent that works on its own.",
+    "platform_issued": "Claude Academy · Issued November 4, 2026 · 13 lessons, 1.5 h",
+    "action_about": "Claude Code for long unattended work: plan mode, CLAUDE.md, permissions, hooks and checking the result.",
+    "action_issued": "Claude Academy · Issued October 29, 2026 · 9 lessons, 1 h",
+    "code101_about": "Claude Code basics: the agentic loop, context, tools and permissions, and the explore-to-commit workflow.",
+    "code101_issued": "Claude Academy · Issued October 28, 2026 · 12 lessons, 1.5 h",
+    "claude101_about": "Working with Claude: from a first message to a finished result, using projects, artifacts and skills.",
+    "claude101_issued": "Claude Academy · Issued October 28, 2026 · 9 lessons, 1.5 h",
+    "terminal": {
+        "idle": "Click the terminal to control it…",
+        "keys": "←→ choose · Enter run · Esc leave",
+        "connecting": "connecting to Eurostat",
+        "title": "Latvia in numbers",
+        "it-jobs": [
+            "IT jobs",
+            "IT specialists, % of all employed people"
+        ],
+        "women-in-it": [
+            "women in IT",
+            "Women among IT specialists"
+        ],
+        "ai-adoption": [
+            "AI adoption",
+            "Companies (10+ staff) using AI"
+        ],
+        "population": [
+            "population",
+            "Population of Latvia at the start of the year"
+        ],
+        "eu": "EU average",
+        "top": "Leader",
+        "loading": "loading…",
+        "source": "Source",
+        "error": "Could not load the data. Please try again.",
+        "rank": "Latvia ranks {place} of {total} EU countries"
+    }
+}

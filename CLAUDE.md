@@ -3,7 +3,10 @@
 ## The project
 - Personal portfolio of Edgars Dūdiņš, agentic solutions engineer.
 - Plain HTML and CSS, plus small scripts for the snow (`snow.js`) and the hero's terminal window
-  (`terminal.js`, live Eurostat data): `index.html`, `{en,de,ru}/index.html`, `stylesheet.css`, `img/`. No build step.
+  (`terminal.js`, live Eurostat data): `index.html`, `{en,de,ru}/index.html`, `stylesheet.css`, `img/`.
+- The `index.html` pages are generated: edit `templates/` (markup) and `i18n/` (texts), run
+  `python build.py`, and commit the result. Never edit the pages by hand; `python build.py --check`
+  reports pages that don't match.
 - Live at https://www.dudins.lv (GitHub Pages, `master` branch, root folder).
 
 ## Working rules
@@ -36,6 +39,6 @@ See `SEO.md`.
 
 ### Do not change
 - Four languages: `index.html` is Latvian (the default); English, German and Russian are in
-  `en/`, `de/` and `ru/`. Make every content change in all four.
+  `en/`, `de/` and `ru/`. Give every new text a key in all four `i18n/` files.
 - Pages: the home page (`index.html`) and `certificates/index.html`, each in all four languages.
   New sections get their own page.

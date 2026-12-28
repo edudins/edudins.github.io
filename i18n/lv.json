@@ -1,0 +1,70 @@
+{
+    "title": "Edgars Dūdiņš | Aģentisku risinājumu inženieris",
+    "description": "Edgara Dūdiņa, profesionāla aģentisku risinājumu inženiera, portfolio. Izvēlēti tīmekļa projekti un saziņa e-pastā, GitHub vai LinkedIn.",
+    "social_description": "Edgara Dūdiņa portfolio: izvēlēti tīmekļa projekti un kontaktinformācija.",
+    "portrait_alt": "Edgara Dūdiņa portrets",
+    "job_title": "Aģentisku risinājumu inženieris",
+    "menu_label": "Galvenā",
+    "change_language": "Mainīt valodu",
+    "nav_about": "Par mani",
+    "nav_work": "Darbi",
+    "nav_certificates": "Sertifikāti",
+    "nav_contact": "Kontakti",
+    "greeting": "Sveiki, mani sauc",
+    "first_name": "Edgars",
+    "intro": "Esmu profesionāls",
+    "role": "aģentisku risinājumu inženieris",
+    "projects_heading": "Daži no maniem projektiem",
+    "bubble_text": "krāsaini apļi, izkaisīti uz gaiši zila laukuma",
+    "survey_name": "aptaujas-veidlapa",
+    "survey_text": "aptaujas veidlapa ar vārda, e-pasta un atbilžu izvēles laukiem",
+    "product_name": "produkta-lapa",
+    "product_text": "Tesla produkta lapa ar video un trim cenu kartītēm",
+    "docs_name": "tehniskā-dokumentācija",
+    "docs_text": "PHP dokumentācija ar sānu izvēlni un koda piemēriem",
+    "more": "Vairāk",
+    "contact_heading": "Aprunāsimies!",
+    "email": "e-pasts",
+    "footnote": "...tēju vai kafiju?",
+    "certificates_title": "Sertifikāti | Edgars Dūdiņš",
+    "certificates_description": "Edgara Dūdiņa Claude Academy kursu pabeigšanas sertifikāti: Claude, Claude Code, Claude platforma un Claude API.",
+    "badge": "Kursa pabeigšanas nozīmīte",
+    "api_about": "Darbs ar Claude API: uzvedņu veidošana un izvērtēšana, rīku izmantošana, RAG, aģenti un MCP.",
+    "api_issued": "Claude Academy · Izsniegts 2026. gada 20. novembris · 67 nodarbības, 9 h",
+    "platform_about": "Claude iestrāde produktā: no pirmā API izsaukuma līdz aģentam, kas strādā patstāvīgi.",
+    "platform_issued": "Claude Academy · Izsniegts 2026. gada 4. novembris · 13 nodarbības, 1,5 h",
+    "action_about": "Claude Code ilgam patstāvīgam darbam: plānošanas režīms, CLAUDE.md, atļaujas, āķi un rezultāta pārbaude.",
+    "action_issued": "Claude Academy · Izsniegts 2026. gada 29. oktobris · 9 nodarbības, 1 h",
+    "code101_about": "Claude Code pamati: aģenta cikls, konteksts, rīki un atļaujas, darba gaita no izpētes līdz commit.",
+    "code101_issued": "Claude Academy · Izsniegts 2026. gada 28. oktobris · 12 nodarbības, 1,5 h",
+    "claude101_about": "Sadarbība ar Claude: no pirmās ziņas līdz gatavam rezultātam, ar projektiem, artefaktiem un prasmēm.",
+    "claude101_issued": "Claude Academy · Izsniegts 2026. gada 28. oktobris · 9 nodarbības, 1,5 h",
+    "terminal": {
+        "idle": "Ieklikšķini terminālī, lai vadītu…",
+        "keys": "←→ izvēlēties · Enter palaist · Esc iziet",
+        "connecting": "savienojas ar Eurostat",
+        "title": "Latvija skaitļos",
+        "it-jobs": [
+            "IT darbavietas",
+            "IT speciālisti, % no visiem nodarbinātajiem"
+        ],
+        "women-in-it": [
+            "sievietes IT",
+            "Sievietes starp IT speciālistiem"
+        ],
+        "ai-adoption": [
+            "MI uzņēmumos",
+            "Uzņēmumi (10+ darbinieki), kas izmanto MI"
+        ],
+        "population": [
+            "iedzīvotāji",
+            "Latvijas iedzīvotāji gada sākumā"
+        ],
+        "eu": "ES vidēji",
+        "top": "Līderis",
+        "loading": "ielādē…",
+        "source": "Avots",
+        "error": "Neizdevās ielādēt datus. Mēģiniet vēlreiz.",
+        "rank": "Latvija: {place}. vieta no {total} ES valstīm"
+    }
+}
