@@ -1,12 +1,13 @@
-// Falling snow that settles on the golden headings and at the bottom of the page,
+// Falling snow that settles on flat, horizontal edges and at the bottom of the page,
 // drifts in changing wind and is shaken loose by scrolling or shaking the phone.
 (function () {
     if (!(window.SITE_SETTINGS || {}).snow) return; // switched off in settings.js
 
-    var TEXT = 'h1, h2'; // the golden headings
+    // Elements whose flat top edge catches snow. Add the class "snow-ledge" to include another.
+    var LEDGES = '.divider, .card, .button, .contact__portrait, .snow-ledge';
     var NAVBAR = 40;     // flakes appear just under the navbar
-    var COLUMN = 6;      // width of one slice of the snow on the floor, px
-    var LETTER = 2;      // narrower slices on text, to follow the letter shapes
+    var COLUMN = 6;      // width of one slice of lying snow, px
+    var LEDGE_MAX = 14;  // most snow an edge can hold, px
     var MAX_LOOSE = 60;  // most flakes thrown up by scrolling at once
 
     // Everything is drawn on one canvas, which stays smooth where hundreds of elements don't.
@@ -26,9 +27,8 @@
     pen.fillStyle = glow;
     pen.fillRect(0, 0, 32, 32);
 
-    // A surface is something snow can rest on, cut into narrow columns.
-    // shape[i] is how far below y the column's top is (null = gap, snow falls through),
-    // heights[i] is how much snow lies on it.
+    // A surface is a straight edge that snow rests on, cut into narrow columns.
+    // heights[i] is how much snow lies on column i.
     var floor, ledges = [];
     var width, height, flakes = [], loose = [];
     var wind = 0, targetWind = 30, nextGust = 0, last = null, lastScroll = window.scrollY;
@@ -36,62 +36,29 @@
 
     function random(min, max) { return min + Math.random() * (max - min); }
 
-    // x and y are page positions of the surface's top left corner.
-    function makeSurface(x, y, step, shape, max) {
-        return { x: x, y: y, step: step, shape: shape, max: max, heights: shape.map(function () { return 0; }) };
+    // Sets where a surface is (page position of its left end) and how wide it is.
+    // The snow already lying on it stays unless its number of columns changes.
+    function place(surface, x, y, width) {
+        var columns = Math.max(0, Math.round(width / COLUMN));
+        surface.x = x;
+        surface.y = y;
+        surface.step = columns ? width / columns : COLUMN;
+        if (surface.heights.length !== columns) surface.heights = new Array(columns).fill(0);
     }
 
-    // The characters of a text node, grouped by the line they are on.
-    function linesOf(node) {
-        var range = document.createRange();
-        var lines = {};
-        for (var i = 0; i < node.length; i++) {
-            range.setStart(node, i);
-            range.setEnd(node, i + 1);
-            var box = range.getBoundingClientRect();
-            if (!box.width || !node.data[i].trim()) continue;
-            var key = Math.round(box.top);
-            (lines[key] = lines[key] || []).push({ text: node.data[i], box: box });
-        }
-        return Object.values(lines);
+    function makeLedge(element) {
+        return { element: element, max: LEDGE_MAX, heights: [] };
     }
 
-    // Draws a line of text out of sight and notes the highest painted pixel in each column.
-    function traceLine(letters, style) {
-        var first = letters[0].box;
-        var lastBox = letters[letters.length - 1].box;
-        var canvas = document.createElement('canvas');
-        canvas.width = Math.ceil(lastBox.right - first.left) + 4;
-        canvas.height = Math.ceil(first.height);
-        var context = canvas.getContext('2d', { willReadFrequently: true });
-        context.font = style.fontStyle + ' ' + style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
-        var baseline = context.measureText('x').fontBoundingBoxAscent;
-        letters.forEach(function (letter) {
-            context.fillText(letter.text, letter.box.left - first.left, baseline);
-        });
-
-        var pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
-        var shape = [];
-        for (var x = 0; x < canvas.width; x += LETTER) {
-            var top = null;
-            for (var y = 0; y < canvas.height && top === null; y++) {
-                if (pixels[(y * canvas.width + x) * 4 + 3] > 100) top = y;
-            }
-            shape.push(top);
-        }
-        return makeSurface(first.left, first.top + window.scrollY, LETTER, shape, 5);
-    }
-
-    function findLedges() {
-        ledges = [];
-        document.querySelectorAll(TEXT).forEach(function (element) {
-            var walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-            while (walker.nextNode()) {
-                var style = getComputedStyle(walker.currentNode.parentElement);
-                linesOf(walker.currentNode).forEach(function (letters) {
-                    ledges.push(traceLine(letters, style));
-                });
-            }
+    // Runs every frame, so the snow follows edges that move: hover effects, images loading.
+    function measure() {
+        place(floor, 0, pageEnd(), width);
+        ledges.forEach(function (ledge) {
+            var box = ledge.element.getBoundingClientRect();
+            // Rounded corners aren't flat, so leave them bare.
+            var corner = parseFloat(getComputedStyle(ledge.element).borderTopLeftRadius) || 0;
+            var flat = Math.max(0, box.width - 2 * corner); // hidden elements have no width
+            place(ledge, box.left + corner, box.top + window.scrollY, flat);
         });
     }
 
@@ -118,9 +85,9 @@
         layer.width = width * sharpness;
         layer.height = height * sharpness;
         screen.setTransform(sharpness, 0, 0, sharpness, 0, 0);
-        var flat = new Array(Math.ceil(width / COLUMN) + 2).fill(0);
-        floor = makeSurface(0, pageEnd(), COLUMN, flat, Math.min(90, height * 0.12));
-        findLedges();
+        floor = floor || { heights: [] };
+        floor.max = Math.min(90, height * 0.12);
+        measure();
 
         var wanted = Math.min(160, Math.round(width / 8));
         while (flakes.length < wanted) flakes.push(makeFlake(random(0, width), random(NAVBAR, height)));
@@ -131,7 +98,7 @@
     function pileUp(surface, i, amount) {
         [0.25, 0.5, 0.25].forEach(function (part, offset) {
             var j = i + offset - 1;
-            if (surface.shape[j] === null || surface.shape[j] === undefined) return;
+            if (surface.heights[j] === undefined) return;
             surface.heights[j] = Math.min(surface.max, surface.heights[j] + amount * part);
         });
     }
@@ -140,22 +107,21 @@
     function land(flake, previousY) {
         if (flake.vy <= 0) return false;
         return [floor].concat(ledges).some(function (surface) {
-            var i = Math.round((flake.x + flake.size / 2 - surface.x) / surface.step);
-            var shape = surface.shape[i];
-            if (shape === null || shape === undefined || surface.heights[i] >= surface.max) return false;
+            var i = Math.floor((flake.x + flake.size / 2 - surface.x) / surface.step);
+            var h = surface.heights[i];
+            if (h === undefined || h >= surface.max) return false;
 
-            var top = screenY(surface) + shape - surface.heights[i] - flake.size / 2;
+            var top = screenY(surface) - h - flake.size / 2;
             var crossed = flake.y >= top && (previousY <= top + 2 || surface === floor);
             if (crossed) pileUp(surface, i, flake.size * 0.6);
             return crossed;
         });
     }
 
-    // Snow slides off steep slopes, but not across gaps or big steps in the surface.
+    // Snow slides off steep slopes.
     function settle(surface) {
-        var h = surface.heights, shape = surface.shape;
+        var h = surface.heights;
         for (var i = 0; i < h.length - 1; i++) {
-            if (shape[i] === null || shape[i + 1] === null || Math.abs(shape[i] - shape[i + 1]) > 3) continue;
             var difference = h[i] - h[i + 1];
             if (Math.abs(difference) > 2) {
                 var slide = (difference - Math.sign(difference) * 2) / 2;
@@ -170,21 +136,19 @@
         var y = screenY(surface);
         if (y < NAVBAR - 20 || y > height + 1) return;
 
-        var top = [], bottom = [];
+        var run = [];
         for (var i = 0; i <= surface.heights.length; i++) {
             var h = surface.heights[i];
             if (h > 0.4) {
-                var x = surface.x + i * surface.step;
-                var base = y + surface.shape[i];
-                top.push([x, base - h]);
-                bottom.unshift([x, base + (surface === floor ? 0 : 1)]);
-            } else if (top.length) {
-                top.concat(bottom).forEach(function (point, k) {
+                if (!run.length) run.push([surface.x + i * surface.step, y]);
+                run.push([surface.x + (i + 0.5) * surface.step, y - h]);
+            } else if (run.length) {
+                run.push([surface.x + i * surface.step, y]);
+                run.forEach(function (point, k) {
                     screen[k ? 'lineTo' : 'moveTo'](point[0], point[1]);
                 });
                 screen.closePath();
-                top = [];
-                bottom = [];
+                run = [];
             }
         }
     }
@@ -224,6 +188,7 @@
         }
         wind += (targetWind - wind) * dt * 0.6;
         screen.clearRect(0, 0, width, height);
+        measure();
 
         flakes.forEach(function (flake) {
             var previousY = flake.y;
@@ -263,8 +228,6 @@
         lastScroll = window.scrollY;
         var strength = Math.min(Math.abs(delta), 80);
         if (!strength) return;
-        floor.y = pageEnd();
-
         // Falling flakes shift with the page.
         var span = height - NAVBAR;
         flakes.forEach(function (flake) {
@@ -281,7 +244,7 @@
             var y = screenY(surface);
             surface.heights.forEach(function (h, i) {
                 if (h > 3 && y > NAVBAR && y <= height + 1 && loose.length < MAX_LOOSE && Math.random() < 0.1 * surface.step / 2) {
-                    var flake = makeFlake(surface.x + i * surface.step, y + surface.shape[i] - h - 10);
+                    var flake = makeFlake(surface.x + i * surface.step, y - h - 10);
                     flake.vy = -random(2, 6) * strength;
                     flake.vx = random(-40, 40);
                     loose.push(flake);
@@ -304,7 +267,6 @@
             var jolt = Math.abs(pull.x - lastPull.x) + Math.abs(pull.y - lastPull.y) + Math.abs(pull.z - lastPull.z);
             if (jolt > 12 && event.timeStamp - lastShake > 250) {
                 lastShake = event.timeStamp;
-                floor.y = pageEnd();
                 throwSnow(Math.min(80, jolt * 3));
             }
         }
@@ -331,8 +293,8 @@
         listenToPhone();
     }
 
+    ledges = Array.from(document.querySelectorAll(LEDGES), makeLedge);
     resize();
-    document.fonts.ready.then(findLedges); // text moves a little once the web font arrives
     window.addEventListener('resize', resize);
     window.addEventListener('scroll', onScroll, { passive: true });
     requestAnimationFrame(frame);
