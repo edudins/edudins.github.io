@@ -2,7 +2,8 @@
 <html lang="{{lang}}">
 
 <head>
-{{head}}</head>
+{{head}}    <link rel="stylesheet" href="{{root}}image-loader.css">
+</head>
 
 <body>
 {{navbar}}
@@ -12,7 +13,7 @@
             <h1 class="section-title projects__title">{{projects_heading}}</h1>
             <div class="projects__grid">
                 <a href="/bubble-fix/" class="card" target="_blank" rel="noopener">
-                    <img src="{{root}}img/screen1.png" alt="bubble-fix: {{bubble_text}}" width="1000" height="474" loading="lazy" class="card__image">
+                    <img src="{{root}}img/screen1.png" alt="bubble-fix: {{bubble_text}}" width="1000" height="474" class="card__image">
                     <div class="card__caption">
                         <p>
                             <span class="snippet">{ </span>bubble-fix<span class="snippet"> }</span>
@@ -21,7 +22,7 @@
                     </div>
                 </a>
                 <a href="/talent-application/" class="card" target="_blank" rel="noopener">
-                    <img src="{{root}}img/screen2.png" alt="{{talent_name}}: {{talent_text}}" width="1000" height="475" loading="lazy" class="card__image">
+                    <img src="{{root}}img/screen2.png" alt="{{talent_name}}: {{talent_text}}" width="1000" height="475" class="card__image">
                     <div class="card__caption">
                         <p>
                             <span class="snippet">{ </span>{{talent_name}}<span class="snippet"> }</span>
@@ -30,7 +31,7 @@
                     </div>
                 </a>
                 <a href="https://codepen.io/dudonart/full/bGEJeRN" class="card" target="_blank" rel="noopener">
-                    <img src="{{root}}img/screen3.png" alt="{{product_name}}: {{product_text}}" width="1000" height="475" loading="lazy" class="card__image">
+                    <img src="{{root}}img/screen3.png" alt="{{product_name}}: {{product_text}}" width="1000" height="475" class="card__image">
                     <div class="card__caption">
                         <p>
                             <span class="snippet">{ </span>{{product_name}}<span class="snippet"> }</span>
@@ -39,7 +40,7 @@
                     </div>
                 </a>
                 <a href="https://codepen.io/dudonart/full/MWKNaaR" class="card" target="_blank" rel="noopener">
-                    <img src="{{root}}img/screen4.png" alt="{{docs_name}}: {{docs_text}}" width="1000" height="475" loading="lazy" class="card__image">
+                    <img src="{{root}}img/screen4.png" alt="{{docs_name}}: {{docs_text}}" width="1000" height="475" class="card__image">
                     <div class="card__caption">
                         <p>
                             <span class="snippet">{ </span>{{docs_name}}<span class="snippet"> }</span>
@@ -56,6 +57,7 @@
     </main>
     <script src="{{root}}settings.js"></script>
     <script src="{{root}}snow.js"></script>
+    <script src="{{root}}image-loader.js"></script>
 </body>
 
 </html>

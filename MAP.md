@@ -43,7 +43,8 @@ graph LR
     HOME --> TM[terminal/main.js]
     CERT --> S
     CERT --> SN
-    CERT --> CJ["certificates.css, certificates.js"]
+    CERT --> CJ["image-loader.css, image-loader.js"]
+    PC -- projects --> CJ
     TM --> TF["files.js (data)"]
     TM --> TCH["charts.js (graphs)"]
     TM --> TS["screen.js (typing)"]
@@ -66,7 +67,7 @@ After editing `templates/` or `i18n/`, run `python build.py` and commit the page
 | Card pictures | `img/screen1.png` to `screen4.png`, in card order | |
 | Contact links, portrait | [templates/contact.html](templates/contact.html) | `<!-- Contact links -->` |
 | Certificate cards and course names | [templates/certificates.html](templates/certificates.html); images in `img/<month>/` | `card--certificate` |
-| Certificate loading effect | [certificates.js](certificates.js), [certificates.css](certificates.css) | `PASSES` |
+| Loading effect of card pictures (projects, certificates) | [image-loader.js](image-loader.js), [image-loader.css](image-loader.css) | `PASSES` |
 | Snow on/off | [settings.js](settings.js) | `snow` |
 | Snow behaviour / look | [snow.js](snow.js) / [snow.css](snow.css) | |
 | New page or language | [build.py](build.py), [sitemap.xml](sitemap.xml) | `PAGES`, `LANGUAGES` |

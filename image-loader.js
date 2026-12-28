@@ -1,4 +1,4 @@
-// Certificates load like pictures on an old computer: a scan line runs down each one several
+// Card pictures load like pictures on an old computer: a scan line runs down each one several
 // times, every pass in smaller pixels, with a progress readout in the corner.
 // A canvas covers the image while this happens and is then removed, so the image itself is
 // never touched: without this script, or if anything fails, it simply shows.
@@ -122,7 +122,7 @@
         var layer = document.createElement('canvas');
         var screen = layer.getContext('2d');
         if (!screen) return;
-        layer.className = 'certificate-loader';
+        layer.className = 'image-loader';
         layer.setAttribute('aria-hidden', 'true');
 
         var loader = { card: card, image: image, layer: layer, screen: screen, small: document.createElement('canvas') };
@@ -165,5 +165,5 @@
         background: tokens.getPropertyValue('--color-background').trim() || '#0a0e0c'
     };
 
-    document.querySelectorAll('.card--certificate .card__image').forEach(prepare);
+    document.querySelectorAll('.card__image').forEach(prepare);
 })();
