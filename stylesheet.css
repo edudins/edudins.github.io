@@ -318,3 +318,59 @@ img {
         width: 20rem;
     }
 }
+
+/* ===== language menu on phones: a globe button and flags ===== */
+@media (max-width: 600px) {
+    .lang-menu summary {
+        font-size: 0; /* hides the letters; the aria-label still names the button */
+        padding: 0.35rem;
+    }
+
+    .lang-menu summary::after {
+        content: "";
+        display: block;
+        width: 1.25rem;
+        height: 1.25rem;
+        background-color: currentColor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.5' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .lang-menu ul {
+        min-width: 0;
+    }
+
+    /* Each link is its flag; the language name stays for screen readers. */
+    #navbar .lang-menu a {
+        font-size: 0;
+        padding: 0.5rem 0.7rem;
+    }
+
+    #navbar .lang-menu a::before {
+        content: "";
+        display: block;
+        width: 2.25rem;
+        height: 1.5rem;
+        outline: 1px solid rgba(0, 0, 0, 0.3);
+    }
+
+    #navbar .lang-menu a[aria-current="page"]::before {
+        outline: 2px solid #2b2255;
+        outline-offset: 2px;
+    }
+
+    #navbar .lang-menu a[hreflang="lv"]::before {
+        background: linear-gradient(#9e3039 40%, white 40% 60%, #9e3039 60%);
+    }
+
+    #navbar .lang-menu a[hreflang="de"]::before {
+        background: linear-gradient(black 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6%);
+    }
+
+    #navbar .lang-menu a[hreflang="ru"]::before {
+        background: linear-gradient(white 33.3%, #0039a6 33.3% 66.6%, #d52b1e 66.6%);
+    }
+
+    #navbar .lang-menu a[hreflang="en"]::before {
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Cpath fill='%23012169' d='M0 0h60v40H0z'/%3E%3Cpath stroke='white' stroke-width='8' d='M0 0l60 40M60 0L0 40'/%3E%3Cpath stroke='%23c8102e' stroke-width='3' d='M0 0l60 40M60 0L0 40'/%3E%3Cpath stroke='white' stroke-width='13' d='M30 0v40M0 20h60'/%3E%3Cpath stroke='%23c8102e' stroke-width='8' d='M30 0v40M0 20h60'/%3E%3C/svg%3E") center / 100% 100%;
+    }
+}
