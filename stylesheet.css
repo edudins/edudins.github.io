@@ -321,9 +321,22 @@ img {
 
 /* ===== language menu on phones: a globe button and flags ===== */
 @media (max-width: 600px) {
+    /* A bare icon as tall as the bar, laid out like the other menu items. */
+    .lang-menu {
+        align-self: stretch;
+        margin-left: 0;
+    }
+
     .lang-menu summary {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 0 0.75rem;
+        border: 0;
+        border-radius: 0;
+        background-color: transparent;
         font-size: 0; /* hides the letters; the aria-label still names the button */
-        padding: 0.35rem;
     }
 
     .lang-menu summary::after {
