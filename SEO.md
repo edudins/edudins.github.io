@@ -15,7 +15,7 @@ Match on the quoted markup, not line numbers, because the files are being edited
 2. **Title.** Replace `<title>dudonart</title>` with
    `<title>Edgars Dūdiņš | Agentic Solutions Engineer</title>`
 
-3. **Language.** Replace `<html>` with `<html lang="en">`.
+3. **Language.** Replace `<html>` with `<html lang="lv">` (owner's choice).
 
 4. **Meta description.** Add after `<title>`:
    `<meta name="description" content="Portfolio of Edgars Dūdiņš, a professional agentic solutions engineer. See selected web projects and get in touch by email, GitHub or LinkedIn.">`

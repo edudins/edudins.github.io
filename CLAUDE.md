@@ -27,3 +27,4 @@
 See `SEO.md`.
 
 ### Do not change
+- `<html lang="lv">`: the owner wants the page language set to Latvian.
