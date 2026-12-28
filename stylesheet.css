@@ -89,7 +89,8 @@ em {
 
 /* ========== 3. layout ========== */
 
-/* A section at least as tall as the window, with its content centred. */
+/* A section at least as tall as the window, with its content centred. "dvh" follows the phone's
+   address bar as it shows and hides; "vh" is for browsers without it. */
 .screen {
     display: flex;
     flex-flow: column nowrap;
@@ -97,6 +98,9 @@ em {
     align-items: center;
     box-sizing: border-box;
     min-height: 100vh;
+    min-height: 100dvh;
+    /* The section fills the window, navbar included, so its anchor lands at the very top. */
+    scroll-margin-top: calc(-1 * var(--navbar-height));
     padding: var(--navbar-height) var(--space-m) var(--space-2xl);
 }
 
@@ -521,7 +525,6 @@ em {
 @media (max-width: 600px) {
     .hero {
         justify-content: flex-start;
-        min-height: 0;
         padding-top: calc(var(--navbar-height) + var(--space-xl));
     }
 }
