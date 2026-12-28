@@ -50,7 +50,6 @@ img {
 #navbar a, #navbar a:visited {
     text-decoration: none;
     color: black;
-    
 }
 
 #navbar a:hover {
@@ -134,7 +133,6 @@ img {
     flex-flow: column nowrap;
 
     transition: transform 0.5s linear;
-    transform: none;
 }
 
 .hover-snippet {
@@ -233,7 +231,6 @@ img {
     margin: 0.5rem;
 
     transition: transform 0.1s linear;
-    transform: none;
 }
 
 .contact-contact:hover {
@@ -253,6 +250,5 @@ img {
 
     img {
         width: 20rem;
-        object-fit: contain;
     }
 }
