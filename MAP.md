@@ -36,7 +36,6 @@ graph LR
     HOME --> S[stylesheet.css]
     HOME --> SN["snow.css, settings.js, snow.js"]
     HOME --> TM[terminal/main.js]
-    HOME --> NB[navbar.js]
     CERT --> S
     CERT --> SN
     CERT --> CJ["certificates.css, certificates.js"]
@@ -56,7 +55,6 @@ After editing `templates/` or `i18n/`, run `python build.py` and commit the page
 | Any visible text, page title, description | [i18n/](i18n/) (all four files) | the English wording in [en.json](i18n/en.json), then its key |
 | Home page markup, meta tags, JSON-LD | [templates/index.html](templates/index.html) | `<head>` |
 | Navbar, language menu (repeated in both templates) | [templates/](templates/) | `class="navbar"` |
-| Menu link highlighted while scrolling | [navbar.js](navbar.js) | `rootMargin` |
 | Hero heading | [templates/index.html](templates/index.html) | `<!-- Hero -->` |
 | Project cards, "More" button | [templates/index.html](templates/index.html) | `<!-- Project tiles -->` |
 | Card pictures | `img/screen1.png` to `screen4.png`, in card order | |
