@@ -332,11 +332,17 @@ em {
    The text area gets shorter on a short screen, so that the home page fits without scrolling. */
 .terminal-slot {
     --view-height: 17rem;
-    --view-height: clamp(8rem, 100dvh - 32rem, 17rem);
     width: 100%;
     /* the text area and the rest of the window around it */
     min-height: calc(var(--view-height) + 13rem);
     margin-top: min(var(--space-xl), 3vh);
+}
+
+/* A custom property takes any value, so an unknown unit needs its own check. */
+@supports (height: 100dvh) {
+    .terminal-slot {
+        --view-height: clamp(8rem, 100dvh - 32rem, 17rem);
+    }
 }
 
 .terminal {
