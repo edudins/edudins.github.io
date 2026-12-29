@@ -13,6 +13,8 @@ graph LR
     P -- card 1 --> B
     P -- card 2 --> T
     P -- card 3 --> C
+    Y["control-your-time-2<br/>GitHub README"]
+    P -- card 4 --> Y
     B -- back button --> P
     C -- back button --> P
 ```
@@ -23,6 +25,7 @@ graph LR
 | talent-application | [MAP.md](https://github.com/edudins/talent-application/blob/master/MAP.md) | `../talent-application/MAP.md` | [talent-application](https://github.com/edudins/talent-application) |
 | bubble-fix | [MAP.md](https://github.com/edudins/bubble-fix/blob/main/MAP.md) | `../bubble-fix/MAP.md` | [bubble-fix](https://github.com/edudins/bubble-fix) |
 | technical-documentation | [MAP.md](https://github.com/edudins/technical-documentation/blob/master/MAP.md) | `../technical-documentation/MAP.md` | [technical-documentation](https://github.com/edudins/technical-documentation) |
+| control-your-time-2 (desktop app, no Pages) | [MAP.md](https://github.com/edudins/control-your-time-2/blob/master/MAP.md) | `../control-your-time-2/MAP.md` | [control-your-time-2](https://github.com/edudins/control-your-time-2) |
 
 A change inside a subproject is made and committed in its own repo, never here.
 
@@ -69,7 +72,7 @@ After editing `templates/` or `i18n/`, run `python build.py` and commit the page
 | Home page (About) markup, JSON-LD | [templates/index.html](templates/index.html) | `<head>` |
 | Hero heading | [templates/index.html](templates/index.html) | `<!-- Hero -->` |
 | Project cards, "More" button | [templates/projects.html](templates/projects.html) | `<!-- Project tiles -->` |
-| Card pictures | `img/screen1.png`, `screen2.png`, `screen4.png`, in card order | |
+| Card pictures | `img/screen1.png`, `screen2.png`, `screen4.png`, `screen5.png`, in card order | |
 | Contact links, portrait | [templates/contact.html](templates/contact.html) | `<!-- Contact links -->` |
 | Certificate cards and course names | [templates/certificates.html](templates/certificates.html); images in `img/<month>/` | `card--certificate` |
 | Loading effect of card pictures (projects, certificates) | [image-loader.js](image-loader.js), [image-loader.css](image-loader.css) | `PASSES` |
