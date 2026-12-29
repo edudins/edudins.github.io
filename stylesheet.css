@@ -66,9 +66,6 @@
 }
 
 /* ========== 2. base ========== */
-html {
-}
-
 body {
     /* Remove the default margin so the page fills the window. */
     margin: 0;
@@ -127,7 +124,6 @@ em {
     padding: 0 var(--space-l);
     display: flex;
     align-items: center;
-    justify-content: space-around;
 }
 
 /* Every link in the bar, the language menu's included, looks and hovers the same. */
@@ -327,7 +323,7 @@ em {
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1.5rem 3rem rgb(0 0 0 / 0.5);
 }
 
-/* ----- terminal: the live data window, built by terminal.js ----- */
+/* ----- terminal: the live data window, built by terminal/main.js ----- */
 /* Keeps the tallest window's room, so the page doesn't move as the window grows and shrinks.
    The text area gets shorter on a short screen, so that the home page fits without scrolling. */
 .terminal-slot {
@@ -691,7 +687,7 @@ em {
 
 /* ========== 5. sections ========== */
 
-/* ----- hero (#welcome-section): a prompt, a comment and the terminal window ----- */
+/* ----- hero: a prompt, a comment and the terminal window ----- */
 .hero {
     align-items: flex-start;
     padding: calc(var(--navbar-height) + min(2.5rem, 3vh)) var(--gutter) min(3rem, 3vh);
@@ -787,7 +783,6 @@ em {
     display: block;
     width: 10rem;
     height: auto;
-    object-fit: contain;
     border-radius: var(--radius-l);
     border: 2px solid var(--color-white);
 }
