@@ -42,20 +42,28 @@ const cache = new Map();
 
 // Eurostat answers in JSON-stat: one flat list of values. Our queries fix every
 // dimension except country and year, so a value's position is easy to work out.
-export async function load(name) {
-    if (cache.has(name)) return cache.get(name);
+export function load(name) {
+    // The request is what's kept, so asking again while it runs doesn't send another.
+    if (!cache.has(name)) {
+        const request = fetchFile(name);
+        request.catch(() => cache.delete(name)); // a failed one is tried again next time
+        cache.set(name, request);
+    }
+    return cache.get(name);
+}
+
+async function fetchFile(name) {
     const { dataset, query, years: count = 1, unit = '%' } = FILES[name];
-    const response = await fetch(`${API}${dataset}?${query}&lastTimePeriod=${count}`);
+    const response = await fetch(`${API}${dataset}?${query}&lastTimePeriod=${count}`,
+        { signal: AbortSignal.timeout?.(10000) }); // give up, rather than load for ever
     if (!response.ok) throw new Error(`Eurostat answered ${response.status}`);
     const data = await response.json();
     const places = data.dimension.geo.category.index;
     const years = Object.keys(data.dimension.time.category.index).sort();
-    const result = {
+    return {
         dataset,
         unit,
         years,
         value: (geo, year = years.length - 1) => data.value[places[geo] * years.length + year]
     };
-    cache.set(name, result);
-    return result;
 }
