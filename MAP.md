@@ -41,6 +41,9 @@ graph LR
     HOME --> S[stylesheet.css]
     HOME --> SN["snow.css, settings.js, snow.js"]
     HOME --> TM[terminal/main.js]
+    HOME --> M[menu.js]
+    PC --> M
+    CERT --> M
     CERT --> S
     CERT --> SN
     CERT --> CJ["image-loader.css, image-loader.js"]
@@ -60,7 +63,7 @@ After editing `templates/` or `i18n/`, run `python build.py` and commit the page
 |---|---|---|
 | Any visible text, page title, description | [i18n/](i18n/) (all four files) | the English wording in [en.json](i18n/en.json), then its key |
 | Meta tags of every page | [templates/head.html](templates/head.html) | |
-| Navbar, language menu | [templates/navbar.html](templates/navbar.html) | `class="navbar"` |
+| Navbar, language menu | [templates/navbar.html](templates/navbar.html); closing the menu: [menu.js](menu.js) | `class="navbar"` |
 | Home page (About) markup, JSON-LD | [templates/index.html](templates/index.html) | `<head>` |
 | Hero heading | [templates/index.html](templates/index.html) | `<!-- Hero -->` |
 | Project cards, "More" button | [templates/projects.html](templates/projects.html) | `<!-- Project tiles -->` |
