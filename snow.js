@@ -280,11 +280,12 @@
 
     // iPhones only share their sensors after the visitor taps and agrees; others just do.
     function askForSensors(event) {
-        if (event.target.closest('a, summary')) return; // don't interrupt links and menus
+        // don't interrupt links, menus and the terminal
+        if (event.target.closest('a, summary, button, .terminal')) return;
         document.removeEventListener('click', askForSensors);
         DeviceMotionEvent.requestPermission().then(function (answer) {
             if (answer === 'granted') listenToPhone();
-        });
+        }).catch(function () {}); // refused to ask: the snow just falls
     }
 
     if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) {
