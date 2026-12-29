@@ -47,7 +47,7 @@
     }
 
     function makeLedge(element) {
-        return { element: element, max: LEDGE_MAX, heights: [] };
+        return { element: element, max: LEDGE_MAX, heights: [], corner: 0 };
     }
 
     // Runs every frame, so the snow follows edges that move: hover effects, images loading.
@@ -55,8 +55,7 @@
         place(floor, 0, pageEnd(), width);
         ledges.forEach(function (ledge) {
             var box = ledge.element.getBoundingClientRect();
-            // Rounded corners aren't flat, so leave them bare.
-            var corner = parseFloat(getComputedStyle(ledge.element).borderTopLeftRadius) || 0;
+            var corner = ledge.corner;
             var flat = Math.max(0, box.width - 2 * corner); // hidden elements have no width
             place(ledge, box.left + corner, box.top + window.scrollY, flat);
         });
@@ -87,6 +86,10 @@
         screen.setTransform(sharpness, 0, 0, sharpness, 0, 0);
         floor = floor || { heights: [] };
         floor.max = Math.min(90, height * 0.12);
+        // Rounded corners aren't flat, so leave them bare. Their size only changes with the window.
+        ledges.forEach(function (ledge) {
+            ledge.corner = parseFloat(getComputedStyle(ledge.element).borderTopLeftRadius) || 0;
+        });
         measure();
 
         var wanted = Math.min(160, Math.round(width / 8));
