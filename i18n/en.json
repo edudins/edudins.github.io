@@ -19,7 +19,7 @@
     "talent_name": "talent-application",
     "talent_text": "a four-step application form for a fictional talent agency, with thorough input checks",
     "docs_name": "technical-documentation",
-    "docs_text": "PHP documentation with a sidebar menu and code examples",
+    "docs_text": "PHP documentation with search, live code snippets and playground examples to play around with",
     "more": "More",
     "contact_heading": "Let us have a chat!",
     "email": "email",
