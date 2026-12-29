@@ -55,7 +55,8 @@ function start(name) {
     });
 }
 
-async function open(name) {
+// quiet: opened by the program itself, so screen readers aren't interrupted with it.
+async function open(name, { quiet = false } = {}) {
     start(name);
     const [file, heading] = text.files[name];
     const folder = Object.keys(FOLDERS).find(key => FOLDERS[key].includes(name));
@@ -71,6 +72,7 @@ async function open(name) {
         source.textContent = `${text.source}: Eurostat, ${data.dataset}`;
         screen.type([command, `# ${heading}${year}`, '', ...lines], {
             from: command.length,
+            quiet,
             done: () => { source.style.visibility = 'visible'; }
         });
     } catch (error) {
@@ -224,7 +226,7 @@ function boot(name) {
             `${bar(done, 1)}  ${Math.round(done * 100)}%`
         ]);
         if (step < BOOT.steps) step++;
-        else if (arrived) open(name); // open() stops this timer
+        else if (arrived) open(name, { quiet: true }); // open() stops this timer
     }, BOOT.every);
 }
 

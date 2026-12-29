@@ -25,7 +25,8 @@ export function createScreen(view, screen, spoken) {
 
     // Writes the lines out as if typed. The first `from` characters are there already.
     // The whole content is put on the screen first, emptied, and then filled in letter by letter.
-    function type(lines, { from = 0, follow = false, done } = {}) {
+    // quiet: not read out, as nobody asked for this text.
+    function type(lines, { from = 0, follow = false, quiet = false, done } = {}) {
         stop();
         screen.replaceChildren(...lines.flatMap((line, i) => [i ? '\n' : '', ...[line].flat()]));
         const walker = document.createTreeWalker(screen, NodeFilter.SHOW_TEXT);
@@ -47,7 +48,8 @@ export function createScreen(view, screen, spoken) {
             if (shown >= content.length) {
                 stop();
                 screen.removeAttribute('aria-hidden');
-                spoken.textContent = content;
+                // without the characters the graphs are drawn with
+                spoken.textContent = quiet ? '' : content.replace(/[█░■□─└┤]+/g, ' ');
                 done?.();
             }
             shown += Math.max(TYPING.characters, Math.ceil(content.length / TYPING.steps));
