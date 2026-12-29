@@ -36,7 +36,7 @@ This repo is `edudins/edudins.github.io`. Any other repo with GitHub Pages on is
 ### Design preferences
 
 ### SEO
-See `SEO.md`.
+See `SEO.md`, a local file that is not in git.
 
 ### Settings
 - `settings.js`: `snow: true/false` switches the snow effect (`snow.js`, `snow.css`).

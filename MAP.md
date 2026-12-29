@@ -72,7 +72,7 @@ After editing `templates/` or `i18n/`, run `python build.py` and commit the page
 | Snow behaviour / look | [snow.js](snow.js) / [snow.css](snow.css) | |
 | New page or language | [build.py](build.py), [sitemap.xml](sitemap.xml) | `PAGES`, `LANGUAGES` |
 | What is not served on the site | [_config.yml](_config.yml) | `exclude` |
-| SEO decisions and to-dos | [SEO.md](SEO.md) | |
+| SEO decisions and to-dos (local file, not in git) | `SEO.md` | |
 
 ### Styles: [stylesheet.css](stylesheet.css)
 
