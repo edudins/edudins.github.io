@@ -32,6 +32,7 @@ export function charts(text, lang) {
 
     // One bar per [label, value], Latvia's coloured.
     function bars(rows, unit) {
+        rows = rows.filter(([, value]) => value !== undefined);
         const max = Math.max(...rows.map(([, value]) => value));
         const width = Math.max(...rows.map(([label]) => label.length));
         return rows.map(([label, value, latvia]) => {
@@ -98,8 +99,8 @@ export function charts(text, lang) {
             const first = Math.max(0, data.years.length - (narrow ? 8 : 12));
             const years = data.years.slice(first);
             const series = ['LV', 'EU27_2020']
-                .map(geo => years.map((_, i) => data.value(geo, first + i)))
-                .filter(values => values.some(value => value !== undefined));
+                .map(geo => years.map((_, i) => data.value(geo, first + i)));
+            const hasEu = series[1].some(value => value !== undefined);
             const all = series.flat().filter(value => value !== undefined);
             const min = Math.min(...all);
             const step = (Math.max(...all) - min) / (height - 1) || 1;
@@ -119,7 +120,7 @@ export function charts(text, lang) {
             const last = values => `${number.format(values.at(-1))}${data.unit}`;
             lines.push(`${' '.repeat(width)} └${'───'.repeat(years.length)}`);
             lines.push(`${' '.repeat(width)}  ${years.map(year => `'${year.slice(2)}`).join('')}`);
-            lines.push('', [mark(`● LV ${last(series[0])}`), series[1] ? `   ○ ${text.eu} ${last(series[1])}` : '']);
+            lines.push('', [mark(`● LV ${last(series[0])}`), hasEu ? `   ○ ${text.eu} ${last(series[1])}` : '']);
             return lines;
         }
     };

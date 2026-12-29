@@ -37,6 +37,8 @@ export const FILES = {
     'research': { chart: 'ranking', dataset: 'rd_e_gerdtot', query: 'sectperf=TOTAL&unit=PC_GDP' }
 };
 
+const SPARE_YEARS = 2; // asked for on top, in case the newest ones are only partly published
+
 const API = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/';
 const cache = new Map();
 
@@ -54,16 +56,23 @@ export function load(name) {
 
 async function fetchFile(name) {
     const { dataset, query, years: count = 1, unit = '%' } = FILES[name];
-    const response = await fetch(`${API}${dataset}?${query}&lastTimePeriod=${count}`,
+    const response = await fetch(`${API}${dataset}?${query}&lastTimePeriod=${count + SPARE_YEARS}`,
         { signal: AbortSignal.timeout?.(10000) }); // give up, rather than load for ever
     if (!response.ok) throw new Error(`Eurostat answered ${response.status}`);
     const data = await response.json();
     const places = data.dimension.geo.category.index;
-    const years = Object.keys(data.dimension.time.category.index).sort();
+    const all = Object.keys(data.dimension.time.category.index).sort();
+    const at = (geo, year) => data.value[places[geo] * all.length + year];
+    // End at the newest year that has Latvia's figure and, if the query has it, the EU's.
+    const needed = ['LV', 'EU27_2020'].filter(geo => all.some((_, year) => at(geo, year) !== undefined));
+    let end = all.length;
+    while (end > 0 && !needed.every(geo => at(geo, end - 1) !== undefined)) end--;
+    const first = Math.max(0, end - count);
+    const years = all.slice(first, end);
     return {
         dataset,
         unit,
         years,
-        value: (geo, year = years.length - 1) => data.value[places[geo] * years.length + year]
+        value: (geo, year = years.length - 1) => at(geo, first + year)
     };
 }
