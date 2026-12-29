@@ -35,8 +35,10 @@ export function createMail(text, screen) {
         const { from, to, date, subject, body } = messages[i];
         unread.delete(i);
         changed();
+        const back = button(text.back, () => inbox(changed));
+        const terminal = document.activeElement?.closest('.terminal'); // had the cursor
         screen.type([
-            [button(text.back, () => inbox(changed))],
+            [back],
             '',
             `${text.from}: ${from}`,
             `${text.to}: ${to}`,
@@ -44,7 +46,10 @@ export function createMail(text, screen) {
             `${text.subject}: ${subject}`,
             '─'.repeat(24),
             ...body.map(format)
-        ]);
+        ], {
+            // The focused row is gone: move the cursor on to the way back.
+            done: () => { if (terminal && document.activeElement === terminal) back.focus({ preventScroll: true }); }
+        });
     }
 
     return { label, inbox };
