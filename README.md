@@ -10,7 +10,7 @@ I love talking about programming. If you do too, [get in touch](https://www.dudi
 
 ## Running it locally
 
-The site is plain HTML and CSS. The pages in each language are written from shared templates:
+The site is plain HTML, CSS and JavaScript, with no libraries of its own to install. The terminal window on the home page (`terminal/`) shows live Eurostat data. The pages in each language are written from shared templates:
 
 - `templates/` holds the markup of each page, once.
 - `i18n/` holds the texts, one file per language.

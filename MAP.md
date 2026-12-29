@@ -73,7 +73,7 @@ After editing `templates/` or `i18n/`, run `python build.py` and commit the page
 | Loading effect of card pictures (projects, certificates) | [image-loader.js](image-loader.js), [image-loader.css](image-loader.css) | `PASSES` |
 | Snow on/off | [settings.js](settings.js) | `snow` |
 | Snow behaviour / look | [snow.js](snow.js) / [snow.css](snow.css) | |
-| New page or language | [build.py](build.py), [sitemap.xml](sitemap.xml) | `PAGES`, `LANGUAGES` |
+| New page or language | [build.py](build.py), [sitemap.xml](sitemap.xml), [templates/head.html](templates/head.html) (`hreflang`), [templates/navbar.html](templates/navbar.html) (menu); flag in [stylesheet.css](stylesheet.css) | `PAGES`, `LANGUAGES` |
 | What is not served on the site | [_config.yml](_config.yml) | `exclude` |
 | SEO decisions and to-dos (local file, not in git) | `SEO.md` | |
 
