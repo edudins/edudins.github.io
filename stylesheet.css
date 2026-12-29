@@ -297,6 +297,7 @@ em {
 
 .section-title::before {
     content: "## ";
+    content: "## " / ""; /* not read aloud */
     opacity: 0.5;
 }
 
@@ -436,6 +437,7 @@ em {
 }
 
 .terminal__folder > .terminal__title::after {
+    content: " \25BE";
     content: " \25BE" / "";
 }
 
@@ -492,6 +494,7 @@ em {
 }
 
 .terminal__item[aria-pressed="true"]::before {
+    content: "> ";
     content: "> " / "";
 }
 
@@ -543,6 +546,7 @@ em {
 
 /* the cursor */
 .terminal__screen::after {
+    content: "\2588";
     content: "\2588" / "";
     color: var(--color-accent);
     animation: blink 1s steps(1) infinite;
@@ -695,11 +699,13 @@ em {
 
 /* The empty text after the slash keeps screen readers from reading the decorations aloud. */
 .hero__title::before {
+    content: "> ";
     content: "> " / "";
     color: var(--color-accent);
 }
 
 .hero__title::after {
+    content: "_";
     content: "_" / "";
     color: var(--color-accent);
 }
@@ -711,6 +717,7 @@ em {
 }
 
 .hero__subtitle::before {
+    content: "// ";
     content: "// " / "";
 }
 
