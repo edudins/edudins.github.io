@@ -634,6 +634,12 @@ em {
     hyphens: auto;
 }
 
+/* a project's name: a heading that looks like the caption's other text */
+.card__heading {
+    margin: 1em 0;
+    font: inherit;
+}
+
 .card__description {
     color: var(--color-muted);
     font-size: var(--font-size-small);
