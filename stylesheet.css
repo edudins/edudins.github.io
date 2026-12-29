@@ -23,6 +23,8 @@
 
 /* ========== 1. tokens ========== */
 :root {
+    color-scheme: dark; /* the browser's own scrollbars and controls match */
+
     /* colours */
     --color-background: #0a0e0c;
     --color-surface: #101613;      /* navbar, cards, terminal window */
@@ -219,6 +221,12 @@ em {
     font-weight: bold;
 }
 
+/* the list cuts off whatever sticks out, so the focus ring goes inside */
+.lang-menu__link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+}
+
 @media (max-width: 600px) {
     /* A bare icon as tall as the bar, laid out like the other menu items. */
     .lang-menu {
@@ -245,6 +253,7 @@ em {
         width: 1.25rem;
         height: 1.25rem;
         background-color: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.5' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E") center / contain no-repeat;
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.5' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E") center / contain no-repeat;
     }
 
