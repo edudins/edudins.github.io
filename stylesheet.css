@@ -162,6 +162,15 @@ em {
     }
 }
 
+/* the smallest phones */
+@media (max-width: 360px) {
+    .navbar__link {
+        padding: 0 var(--space-2xs);
+        font-size: 0.7rem;
+        white-space: nowrap;
+    }
+}
+
 /* ----- lang-menu: a button that opens a list of languages; a globe and flags on phones ----- */
 .lang-menu {
     position: relative;
@@ -599,6 +608,13 @@ em {
     .terminal__bar {
         padding: var(--space-xs) var(--space-2xs) var(--space-xs) 4rem;
         font-size: 0.7rem;
+    }
+}
+
+/* the graphs are up to 40 characters wide, which the smallest phones only fit in small type */
+@media (max-width: 360px) {
+    .terminal {
+        font-size: 0.65rem;
     }
 }
 
