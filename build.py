@@ -28,13 +28,22 @@ def fill(template, values):
     return re.sub(r'\{\{(\w+)\}\}', lambda match: values[match[1]], source)
 
 
+def escape(text):
+    """Makes a text safe inside an element or a double-quoted attribute."""
+    return text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+
 def render(template, language):
     page, menu_item, prefix = PAGES[template]
     home = '' if language == LANGUAGES[0] else language + '/'
     folder = home + page
     values = json.loads((ROOT / 'i18n' / f'{language}.json').read_text(encoding='utf-8'))
     terminal = values.pop('terminal')
+    # inside <script> the text is JSON, not HTML
+    job_title_json = json.dumps(values['job_title'], ensure_ascii=False)[1:-1].replace('<', '\\u003c')
+    values = {key: escape(text) for key, text in values.items()}
     values.update(
+        job_title_json=job_title_json,
         lang=language,
         lang_code=language.upper(),
         url=SITE + folder,
