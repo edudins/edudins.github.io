@@ -9,11 +9,12 @@ graph LR
     P["portfolio<br/>www.dudins.lv"]
     T["talent-application<br/>/talent-application/"]
     B["bubble-fix<br/>/bubble-fix/"]
-    C["CodePen: PHP docs page"]
+    C["technical-documentation<br/>/technical-documentation/"]
     P -- card 1 --> B
     P -- card 2 --> T
     P -- card 3 --> C
     B -- back button --> P
+    C -- back button --> P
 ```
 
 | Project | Map | Folder beside this one | Repo |
@@ -21,6 +22,7 @@ graph LR
 | portfolio | this file | `.` | [edudins.github.io](https://github.com/edudins/edudins.github.io) |
 | talent-application | [MAP.md](https://github.com/edudins/talent-application/blob/master/MAP.md) | `../talent-application/MAP.md` | [talent-application](https://github.com/edudins/talent-application) |
 | bubble-fix | [MAP.md](https://github.com/edudins/bubble-fix/blob/main/MAP.md) | `../bubble-fix/MAP.md` | [bubble-fix](https://github.com/edudins/bubble-fix) |
+| technical-documentation | [MAP.md](https://github.com/edudins/technical-documentation/blob/master/MAP.md) | `../technical-documentation/MAP.md` | [technical-documentation](https://github.com/edudins/technical-documentation) |
 
 A change inside a subproject is made and committed in its own repo, never here.
 

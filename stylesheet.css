@@ -646,7 +646,7 @@ em {
     min-width: 0; /* a long one-line title mustn't widen the card */
     padding: 0 var(--space-m);
     font-size: 0.95rem;
-    overflow-wrap: anywhere; /* long names like "technical-documentation-page" */
+    overflow-wrap: anywhere; /* long names like "technical-documentation" */
     hyphens: auto;
 }
 
