@@ -49,7 +49,7 @@
         "top": "Līderis",
         "loading": "ielādē…",
         "source": "Avots",
-        "error": "Neizdevās ielādēt datus. Mēģiniet vēlreiz.",
+        "error": "Neizdevās ielādēt datus. Mēģini vēlreiz.",
         "rank": "Latvija: {place}. vieta no {total} ES valstīm",
         "keys": "←→ izvēlne · ↑↓ izvēlēties/ritināt · Enter atvērt · Esc iziet",
         "of100": "{value} no katriem 100",
