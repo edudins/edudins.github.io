@@ -1,12 +1,18 @@
-/* Loading effect of the card pictures. Drawing is in image-loader.js. */
-.card {
-    position: relative; /* the loader is placed against its card */
+/* Loading effect of the card pictures and the portrait. Drawing is in image-loader.js. */
+.card,
+.contact {
+    position: relative; /* the loader is placed against its card or section */
 }
 
 .image-loader {
     position: absolute;
     background-color: var(--color-background); /* hides the image until loading starts */
     pointer-events: none; /* clicks go to the card's link */
+}
+
+/* Follows the portrait's rounded corners, inside its 2px border. */
+.contact > .image-loader {
+    border-radius: calc(var(--radius-l) - 2px);
 }
 
 @media print {

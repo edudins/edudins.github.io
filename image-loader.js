@@ -1,4 +1,4 @@
-// Card pictures load like pictures on an old computer: a scan line runs down each one several
+// Card pictures and the portrait load like pictures on an old computer: a scan line runs down each one several
 // times, every pass in smaller pixels, with a progress readout in the corner.
 // A canvas covers the image while this happens and is then removed, so the image itself is
 // never touched: without this script, or if anything fails, it simply shows.
@@ -7,27 +7,28 @@
 
     var PASSES = [32, 16, 8, 4, 2]; // pixel block size of each pass, in screen (CSS) pixels
     var PASS_TIME = 380;            // ms one pass takes to run down the picture
-    var STAGGER = 180;              // ms between cards that come into view together
+    var STAGGER = 180;              // ms between pictures that come into view together
     var BAR = 12;                   // characters in the progress bar
 
-    var loaders = new Map(); // card -> its loader, until that card is done
+    var loaders = new Map(); // host (the card, or the portrait's section) -> its loader, until done
 
-    // Lays the canvas exactly over the image, wherever the layout has put it.
+    // Lays the canvas exactly over the image (inside its border), wherever the layout has put it.
     function place(loader) {
-        var card = loader.card;
-        var box = loader.image.getBoundingClientRect();
-        var frame = card.getBoundingClientRect();
+        var host = loader.host;
+        var image = loader.image;
+        var box = image.getBoundingClientRect();
+        var frame = host.getBoundingClientRect();
         var style = loader.layer.style;
-        style.left = box.left - frame.left - card.clientLeft + 'px';
-        style.top = box.top - frame.top - card.clientTop + 'px';
-        style.width = box.width + 'px';
-        style.height = box.height + 'px';
+        style.left = box.left - frame.left - host.clientLeft + image.clientLeft + 'px';
+        style.top = box.top - frame.top - host.clientTop + image.clientTop + 'px';
+        style.width = box.width - 2 * image.clientLeft + 'px';
+        style.height = box.height - 2 * image.clientTop + 'px';
     }
 
     // Shows the real image again.
     function finish(loader) {
         loader.layer.remove();
-        loaders.delete(loader.card);
+        loaders.delete(loader.host);
     }
 
     // The whole image in blocks of the given size: shrunk, then enlarged without smoothing.
@@ -94,7 +95,7 @@
         readout(screen, elapsed / (PASSES.length * PASS_TIME), height);
     }
 
-    // Runs one card's animation from start to end.
+    // Runs one picture's animation from start to end.
     function run(loader, delay) {
         var start = null;
 
@@ -118,26 +119,26 @@
     }
 
     function prepare(image) {
-        var card = image.closest('.card');
+        var host = image.closest('.card') || image.parentElement;
         var layer = document.createElement('canvas');
         var screen = layer.getContext('2d');
         if (!screen) return;
         layer.className = 'image-loader';
         layer.setAttribute('aria-hidden', 'true');
 
-        var loader = { card: card, image: image, layer: layer, screen: screen, small: document.createElement('canvas') };
-        card.appendChild(layer); // positioned absolutely, so the layout doesn't change
+        var loader = { host: host, image: image, layer: layer, screen: screen, small: document.createElement('canvas') };
+        host.appendChild(layer); // positioned absolutely, so the layout doesn't change
         place(loader);
-        loaders.set(card, loader);
-        observer.observe(card);
+        loaders.set(host, loader);
+        observer.observe(host);
         if (resizes) {
-            resizes.observe(card);
+            resizes.observe(host);
             resizes.observe(image);
         }
         image.addEventListener('error', function () { finish(loader); });
     }
 
-    // Starts each card once it is on screen and its image is ready.
+    // Starts each picture once it is on screen and its image is ready.
     var observer = new IntersectionObserver(function (entries) {
         entries.filter(function (entry) { return entry.isIntersecting; }).forEach(function (entry, i) {
             var loader = loaders.get(entry.target);
@@ -153,7 +154,7 @@
     // Covers that are still waiting follow their image when the layout changes.
     var resizes = window.ResizeObserver && new ResizeObserver(function (entries) {
         entries.forEach(function (entry) {
-            var loader = loaders.get(entry.target.closest('.card'));
+            var loader = loaders.get(entry.target.closest('.card, .contact'));
             if (loader) place(loader);
         });
     });
@@ -165,5 +166,5 @@
         background: tokens.getPropertyValue('--color-background').trim() || '#0a0e0c'
     };
 
-    document.querySelectorAll('.card__image').forEach(prepare);
+    document.querySelectorAll('.card__image, .contact__portrait').forEach(prepare);
 })();

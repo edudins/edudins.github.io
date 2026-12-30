@@ -52,7 +52,7 @@ graph LR
     CERT --> S
     CERT --> SN
     CERT --> CJ["image-loader.css, image-loader.js"]
-    PC -- projects --> CJ
+    PC -- projects, contact --> CJ
     TM --> TF["files.js (data)"]
     TM --> TCH["charts.js (graphs)"]
     TM --> TS["screen.js (typing)"]
@@ -75,7 +75,7 @@ After editing `templates/` or `i18n/`, run `python build.py` and commit the page
 | Card pictures | `img/screen1.png`, `screen2.png`, `screen4.png`, `screen5.png`, in card order | |
 | Contact links, portrait | [templates/contact.html](templates/contact.html) | `<!-- Contact links -->` |
 | Certificate cards and course names | [templates/certificates.html](templates/certificates.html); images in `img/<month>/` | `card--certificate` |
-| Loading effect of card pictures (projects, certificates) | [image-loader.js](image-loader.js), [image-loader.css](image-loader.css) | `PASSES` |
+| Loading effect of pictures (project and certificate cards, portrait) | [image-loader.js](image-loader.js), [image-loader.css](image-loader.css) | `PASSES` |
 | Snow on/off | [settings.js](settings.js) | `snow` |
 | Snow behaviour / look | [snow.js](snow.js) / [snow.css](snow.css) | |
 | New page or language | [build.py](build.py), [sitemap.xml](sitemap.xml), [templates/head.html](templates/head.html) (`hreflang`), [templates/navbar.html](templates/navbar.html) (menu); flag in [stylesheet.css](stylesheet.css) | `PAGES`, `LANGUAGES` |
